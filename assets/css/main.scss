@@ -1,4 +1,5 @@
 @import 'def_color.scss';
+@import 'fonts.scss';
 
 body {
   font-family: 'Be Vietnam Pro', sans-serif;
@@ -17,8 +18,8 @@ body {
 
 @media (max-width: 710px) {
   .wrapper {
-    padding-left: calc(1rem + 7 * ((10vw - 5em) / 45));
-    padding-right: calc(1rem + 7 * ((10vw - 5rem) / 45));
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 
@@ -29,6 +30,15 @@ body {
 ul {
   list-style: none;
 }
+// headings share the hero's serif; Young Serif ships one weight, so no faux bold
+.section_header,
+.card_title,
+.earlier_title,
+.portfolio_earlier_header {
+  font-family: 'Young Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
 .section_header {
   padding: 5rem 3rem 0rem 2rem;
   font-size: 3rem;
@@ -36,8 +46,26 @@ ul {
 }
 @media (max-width: 710px) {
   .section_header {
-    text-align: center;
+    padding: 4rem 0 0;
   }
+}
+
+p,
+.card_text {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--color-logo);
+  color: var(--color-card-background);
+}
+
+.menu_item:focus-visible,
+.contact_link:focus-visible,
+.photo_strip_more:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 @import 'hero.scss';
@@ -46,3 +74,24 @@ ul {
 @import 'contact.scss';
 @import 'themeswitch.scss';
 @import 'menu.scss';
+
+// Impressum and other plain text pages
+.legal {
+  padding-bottom: 5rem;
+}
+
+.legal_body {
+  padding: 1.5rem 2rem 0;
+  max-width: 65ch;
+  font-weight: 400;
+  line-height: 1.6;
+  a {
+    color: inherit;
+  }
+}
+
+@media (max-width: 710px) {
+  .legal_body {
+    padding: 1.5rem 0 0;
+  }
+}

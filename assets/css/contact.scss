@@ -1,18 +1,5 @@
 @import 'def_color.scss';
 
-.contact {
-  min-height: 50vh;
-  background-color: var(--color-contact-background);
-  font-size: calc((2vw + 5rem) / 5);
-  padding-bottom: 3rem;
-}
-
-.contact_header {
-  padding: 3rem 3rem 0rem 2rem;
-  font-size: 3rem;
-  margin: 0;
-}
-
 .contact_link {
   color: var(--color-hero-text);
   font-weight: 400;
@@ -37,10 +24,33 @@
   }
 }
 
-.contact_card {
-  margin: 2rem 1rem;
-  border: 2px solid var(--color-card-border);
-  border-radius: 15px;
-  background-color: var(--color-card-background);
-  padding: 1.5rem 2rem;
+.site_footer {
+  background-color: var(--color-contact-background);
+  font-weight: 400;
+  font-size: 0.95rem;
+  .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: space-between;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+// line the footer up with the section content, which sits 2rem inside .wrapper
+.site_footer .wrapper > * {
+  margin: 0 2rem;
+}
+
+.footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+@media (max-width: 710px) {
+  .site_footer .wrapper > * {
+    margin: 0;
+  }
 }

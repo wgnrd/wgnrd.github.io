@@ -1,21 +1,20 @@
-{{ $js := resources.Get "js/themeswitch.js"}} {{ $js := $js | minify |
-fingerprint }}
-<div class="menu_wrapper">
-  {{ range . }}
-  <a href="{{ .url }}" class="menu_item">{{ .text }}</a>
+{{ $js := resources.Get "js/themeswitch.js" | minify | fingerprint }}
+{{ $page := . }}
+<nav class="menu_wrapper" aria-label="{{ i18n "mainNav" }}">
+  {{ range site.Data.menu }}
+  {{ $url := .url | relLangURL }}
+  <a href="{{ $url }}" class="menu_item"{{ if eq $page.RelPermalink $url }} aria-current="page"{{ end }}>{{ i18n .key }}</a>
+  {{ end }}
+  {{ range $page.Translations }}
+  <a href="{{ .RelPermalink }}" class="menu_item menu_lang" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ .Language.Lang | upper }}</a>
   {{ end }}
   <div class="switch_wrapper">
-    <p class="switch_label_light">Light</p>
+    <p class="switch_label_light" aria-hidden="true">{{ i18n "light" }}</p>
     <label class="switch">
-      <input type="checkbox" name="theme_switch" />
+      <input type="checkbox" name="theme_switch" aria-label="{{ i18n "darkTheme" }}" />
       <span class="slider"></span>
     </label>
-    <p class="switch_label_dark">Dark</p>
+    <p class="switch_label_dark" aria-hidden="true">{{ i18n "dark" }}</p>
   </div>
-</div>
-<script
-  defer
-  language="javascript"
-  type="text/javascript"
-  src="{{ $js.Permalink }}"
-></script>
+</nav>
+<script defer src="{{ $js.Permalink }}"></script>

@@ -13,8 +13,17 @@
   margin-right: 2vw;
   font-size: 1.2rem;
   margin-top: 0.4rem;
-  font-weight: 400;
+  padding: 0.6rem 0;
   text-decoration: none;
   color: var(--color-hero-text);
-  font-weight: 500;
+  font-weight: 400;
+  text-underline-offset: 6px;
+  &[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.menu_lang {
+  font-size: 1rem;
 }

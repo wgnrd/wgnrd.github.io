@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+  <head>
+    {{ partial "site-head.html" . }}
+    <title>{{ .Title }} – {{ .Site.Title }}</title>
+  </head>
+  <body>
+    <main id="main-content" class="main-content">
+      {{ partial "site-header.html" . }}
+      <article class="legal wrapper">
+        <h1 class="section_header">{{ .Title }}</h1>
+        <div class="legal_body">{{ .Content }}</div>
+      </article>
+    </main>
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>
