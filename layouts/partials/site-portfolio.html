@@ -1,29 +1,38 @@
-<section class="portfolio">
+<section class="portfolio" id="portfolio">
   <div class="wrapper">
-    <h1 class="section_header">Portfolio</h1>
-    <div class="portfolio_cards">
-      {{ range . }}
-      <!-- create imagepath from data -->
-      {{ $imagePath := printf "images/%s.png" .imageName}}
-      <!-- load the image, resize and fingerprint it -->
-      {{ $image:= resources.Get $imagePath }} {{ $image = $image.Fit "400x400"
-      }}
-      <div class="card">
-        <img
-          src="{{ $image.RelPermalink }}"
-          alt=""
-          class="card_image"
-          width="{{ .imageWidth }}"
-          height="{{ .imageHeight }}"
-        />
-        <div class="card_body">
-          <h2 class="card_title">{{ .title }}</h2>
-          <div class="card_text">{{ .text }}</div>
-          <a href="{{ .demoUrl }}" class="card_button prime">Demo</a>
-          <a href="{{ .codeUrl }}" class="card_button">Code</a>
-        </div>
-      </div>
+    <h2 class="section_header">{{ i18n "portfolio" }}</h2>
+    <!-- order comes from the data keys: the first project is featured, the next two are main, the rest are "earlier" -->
+    {{ $projects := slice }}
+    {{ range . }}{{ $projects = $projects | append . }}{{ end }}
+
+    <div class="portfolio_lead">
+      {{ range first 1 $projects }}
+      {{ partial "portfolio-card.html" (dict "p" . "size" "1200x900" "class" "card card_featured") }}
+      {{ end }}
+      {{ range first 2 (after 1 $projects) }}
+      {{ partial "portfolio-card.html" (dict "p" . "size" "800x600" "class" "card") }}
       {{ end }}
     </div>
+
+    {{ with after 3 $projects }}
+    <h3 class="portfolio_earlier_header">{{ i18n "earlier" }}</h3>
+    <ul class="portfolio_earlier">
+      {{ range . }}
+      {{ $title := index . (printf "title_%s" site.Language.Lang) | default .title }}
+      {{ $text := index . (printf "text_%s" site.Language.Lang) | default .text }}
+      {{ $image := (resources.Get (printf "images/%s.png" .imageName)).Fill "160x160" }}
+      <li class="earlier_item">
+        <img src="{{ $image.RelPermalink }}" alt="{{ i18n "screenshotOf" (dict "Title" $title) }}" width="80" height="80" class="earlier_image" />
+        <div>
+          <h4 class="earlier_title">{{ $title }} <span class="card_year">{{ .year }}</span></h4>
+          <p class="earlier_text">{{ $text }}</p>
+          {{ $demo := i18n "demo" }}{{ if .demoChromeOnly }}{{ $demo = printf "%s (%s)" $demo (i18n "chromeOnly") }}{{ end }}
+          <a href="{{ .demoUrl }}" class="earlier_link" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if .demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}">{{ $demo }}</a>
+          <a href="{{ .codeUrl }}" class="earlier_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
   </div>
 </section>

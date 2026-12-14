@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+  <head>
+    {{ partial "site-head.html" . }}
+    <title>404 – {{ .Site.Title }}</title>
+  </head>
+  <body>
+    <main id="main-content" class="main-content">
+      <header class="hero hero_compact">
+        {{ partial "site-header.html" . }}
+        <div class="hero_inner">
+          <div class="hero_content">
+            <h1 class="hero_heading">{{ i18n "notFoundTitle" }}</h1>
+            <p class="hero_lead">{{ i18n "notFoundText" }}</p>
+            <div class="hero_links">
+              <a href="{{ "/" | relLangURL }}" class="hero_button hero_button_primary">{{ i18n "backHome" }}</a>
+              <a href="{{ "photos/" | relLangURL }}" class="hero_button">{{ i18n "photos" }}</a>
+            </div>
+          </div>
+        </div>
+      </header>
+    </main>
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>

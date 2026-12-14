@@ -1,36 +1,15 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ site.Language.Lang }}">
   <head>
-    <link rel="icon" type="image/svg+xml" href="favicon.ico" />
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="This is the personal website of wagner dominik."
-    />
-    <meta name="color-scheme" content="dark light" />
-    <!-- Load the styling from another partial site -->
-    {{ partial "site-style.html" . }}
-
-    <title>{{ block "title" . }} {{ .Site.Title }} {{ end }}</title>
+    {{ partial "site-head.html" . }}
+    <title>{{ .Site.Title }} – {{ i18n "homeTagline" }}</title>
   </head>
   <body>
-    {{block "header" . }}
-    <!-- -->
     <main id="main-content" class="main-content">
-      <!-- Insert the hero section -->
-      {{ partial "site-hero.html" .Site.Data.menu}}
-      <!-- Insert the portfolio section, add static data from protfolio.json to further handle it by the partial site -->
+      {{ partial "site-hero.html" . }}
       {{ partial "site-portfolio.html" .Site.Data.portfolio }}
-      <!-- Insert the contact section -->
-      {{ partial "site-contact.html" }}
-      <!-- -->
+      {{ partial "site-photo-strip.html" .Site.Data.photos }}
     </main>
-    {{ end }} {{ block "footer" . }}
-    <!-- -->
-    {{ partial "site-footer.html"}}
-    <!-- -->
-    {{ end }}
-    <!-- -->
+    {{ partial "site-footer.html" }}
   </body>
 </html>

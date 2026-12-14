@@ -1,47 +1,59 @@
 {
   "00bc": {
-    "title": "BiteCraft (2026)",
-    "text": "A local-first recipe card builder with split-screen editing and live preview. Recipes autosave in the browser, can be saved as snapshots, shared through compressed links or JSON, and exported as polished card images.",
+    "title": "BiteCraft",
+    "text": "Turn family recipes into beautiful recipe cards: edit on one side, see the finished card on the other. Everything saves automatically in the browser, can be shared as a link and exported as an image.",
     "demoUrl": "https://bitecraft.wagnerdominik.at/",
     "codeUrl": "https://github.com/wgnrd/bitecraft",
     "imageName": "Bitecraft",
     "imageHeight": "900",
-    "imageWidth": "1200"
+    "imageWidth": "1200",
+    "text_de": "Familienrezepte als schöne Rezeptkarten: links bearbeiten, rechts die fertige Karte sehen. Alles wird automatisch im Browser gespeichert, lässt sich als Link teilen und als Bild exportieren.",
+    "year": 2026
   },
   "01nc": {
-    "title": "Nocmar (2025)",
-    "text": "A pomodoro timer with integrated task management for enhanced productivity.",
+    "title": "Nocmar",
+    "text": "A focus timer with a built-in to-do list: work in 25- or 50-minute blocks and keep track of what you are working on.",
     "demoUrl": "https://nocmar.wagnerdominik.at",
     "codeUrl": "https://github.com/wgnrd/nocmar",
     "imageName": "Nocmar",
     "imageHeight": "736",
-    "imageWidth": "526"
+    "imageWidth": "526",
+    "text_de": "Ein Fokus-Timer mit eingebauter To-do-Liste: in 25- oder 50-Minuten-Blöcken arbeiten und dabei im Blick behalten, woran man gerade sitzt.",
+    "year": 2025
   },
   "02mg": {
     "title": "Maze generator",
-    "text": "A maze generator using a recursive backtracking algorithm. It even works for 3D Mazes. You can set the size of the maze, and the algortihm will generate a solvable maze.",
+    "text": "Generates solvable mazes in any size, even in 3D, using a recursive backtracking algorithm.",
     "demoUrl": "https://wagnerdominik.at/mazeGen/",
     "codeUrl": "https://github.com/wgnrd/mazeGen",
     "imageName": "MazeGen",
     "imageHeight": "400",
-    "imageWidth": "323"
+    "imageWidth": "323",
+    "text_de": "Erzeugt lösbare Labyrinthe in jeder Größe, sogar in 3D.",
+    "title_de": "Labyrinth-Generator",
+    "year": 2018
   },
   "03co": {
     "title": "Colorgame",
-    "text": "A short weekend project written in Javascript. The goal is to guess the right color based on the hexadecimal color. ",
+    "text": "A small weekend game in JavaScript: guess the right colour from its colour code.",
     "demoUrl": "https://wagnerdominik.at/colorgame/",
     "codeUrl": "https://github.com/wgnrd/colorgame",
     "imageName": "Colorgame",
     "imageHeight": "400",
-    "imageWidth": "392"
+    "imageWidth": "392",
+    "text_de": "Ein kleines Wochenend-Spiel in JavaScript: Errate anhand des Farbcodes die richtige Farbe.",
+    "year": 2018
   },
   "04ev": {
     "title": "Evolution",
-    "text": "An evolution-simulator written in p5.js. The yellow dots are food for the triangles. The strongest triangles are the most likely to reproduce with slightly different abilities. The triangles have properties like speed and agility which are random generated. (Demo only works in Chrome)",
+    "text": "An evolution simulator in p5.js: triangles hunt for food, and the strongest pass slightly changed traits like speed and agility on to their offspring.",
     "demoUrl": "https://wagnerdominik.at/evolution/",
     "codeUrl": "https://github.com/wgnrd/evolution",
     "imageName": "Evolution",
     "imageHeight": "400",
-    "imageWidth": "320"
+    "imageWidth": "320",
+    "text_de": "Ein Evolutionssimulator in p5.js: Dreiecke jagen nach Futter, und die stärksten geben leicht veränderte Eigenschaften wie Tempo und Wendigkeit an ihren Nachwuchs weiter.",
+    "demoChromeOnly": true,
+    "year": 2017
   }
 }

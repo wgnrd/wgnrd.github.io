@@ -1,25 +1,16 @@
 <section class="photos">
   <div class="wrapper">
-    <h1 class="section_header">Photos</h1>
-    <p class="photos_headline">Everyone is an artist until rent is due</p>
+    <h1 class="section_header">{{ i18n "photos" }}</h1>
+    <p class="photos_headline">{{ i18n "photosHeadline" }}</p>
     <div class="photos_cards">
       {{ $photosSlice := slice }}
-      {{ range $key, $value := . }}
-        {{ $photosSlice = $photosSlice | append $value }}
-      {{ end }}
+      {{ range $key, $value := . }}{{ $photosSlice = $photosSlice | append $value }}{{ end }}
+      {{/* imageName includes the extension; photos live in static/images/ */}}
       {{ range sort $photosSlice "date" "desc" }}
-      <!-- create imagepath from data - photos are in static/images/ -->
-      <!-- imageName should include extension (e.g., "photo1.jpg") -->
-      {{ $imagePath := printf "/images/%s" .imageName}}
-      <div class="card">
-        <img
-          src="{{ $imagePath }}"
-          alt="{{ .description }}"
-          class="card_image"
-          loading="lazy"
-        />
+      <div class="card" id="{{ .imageName | urlize }}">
+        <img src="{{ printf "/images/%s" .imageName }}" alt="{{ .description }}" class="card_image" loading="lazy" />
         <div class="card_body">
-          <div class="card_date">{{ $date := time .date }}{{ $date.Format "January 2, 2006" }}</div>
+          <div class="card_date">{{ time.Format ":date_long" .date }}</div>
           <div class="card_text">{{ .description }}</div>
         </div>
       </div>

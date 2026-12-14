@@ -16,33 +16,48 @@ $jet: #292929;
 $lavender-floral: #a882dd;
 $cultured: #f5f5f5;
 
-// create themes
-html[data-theme='light'] {
+// create themes. Light is the default so the page is styled before (and without) JS.
+@mixin theme-light {
   --color-hero-background: #{$sea-green-crayola};
   --color-hero-text: #{$onyx};
   --color-glitch1: #{$fire-opal};
   --color-glitch2: #{$capri};
   --color-logo: #{$amethyst};
-  --color-portfolio-background: #{$yellow-crayola};
-  --color-card-background: #{$cultured};
+  --color-glitch-word: #{$french-violet};
+  --color-portfolio-background: #f6f4ef;
+  --color-card-background: #ffffff;
   --color-card-border: #{$onyx};
   --color-card-button: #{$french-violet};
-  --color-contact-background: #{$fire-opal};
+  --color-contact-background: #{$sea-green-crayola};
   --color-label-light: #{$onyx};
-  --color-label-dark: #{darken($sea-green-crayola, 10)};
+  --color-label-dark: #{$ming};
 }
 
-html[data-theme='dark'] {
+@mixin theme-dark {
   --color-hero-background: #{$tuscan-red};
   --color-hero-text: #{$cultured};
   --color-glitch1: #{$fire-opal};
   --color-glitch2: #{$capri};
   --color-logo: #{$sea-green-crayola};
-  --color-portfolio-background: #{$rich-black};
-  --color-card-background: #{$onyx};
+  --color-glitch-word: #{$sea-green-crayola};
+  --color-portfolio-background: #1c1c1c;
+  --color-card-background: #{$jet};
   --color-card-border: #{$cultured};
-  --color-card-button: #{$amethyst};
-  --color-contact-background: #{$copper};
-  --color-label-light: #{lighten($tuscan-red, 10)};
+  --color-card-button: #c4a8f0;
+  --color-contact-background: #{$tuscan-red};
+  --color-label-light: #e8c4bd;
   --color-label-dark: #{$cultured};
+}
+
+:root,
+html[data-theme='light'] {
+  @include theme-light;
+}
+html[data-theme='dark'] {
+  @include theme-dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include theme-dark;
+  }
 }
