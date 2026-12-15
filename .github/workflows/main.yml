@@ -28,7 +28,8 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: 'latest'
+          # pinned to the local version: newer releases need a separate Dart Sass binary for toCSS
+          hugo-version: '0.167.0'
           extended: true
 
       - name: Build
