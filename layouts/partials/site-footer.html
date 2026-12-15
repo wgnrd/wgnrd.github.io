@@ -1,10 +1,13 @@
 <footer class="site_footer">
   <div class="wrapper">
-    <span>&copy; {{ now.Year }} {{ site.Title }} &middot; {{ i18n "region" }}</span>
-    <span class="footer_links">
-      <a href="https://github.com/wgnrd" class="contact_link">GitHub</a>
-      <a href="mailto:hallo@wagnerdominik.at" class="contact_link">hallo@wagnerdominik.at</a>
-      {{ with site.GetPage "/impressum" }}<a href="{{ .RelPermalink }}" class="contact_link">{{ i18n "imprint" }}</a>{{ end }}
-    </span>
+    <div>
+      <p class="footer_close">{{ strings.TrimSuffix "." (i18n "footerClose") }}<span class="footer_dot" aria-hidden="true"></span></p>
+      <p class="footer_meta">&copy; {{ now.Year }} {{ site.Title }} &middot; {{ i18n "region" }}</p>
+    </div>
+    <ul class="footer_links">
+      <li><a href="https://github.com/wgnrd">GitHub</a></li>
+      <li><a href="mailto:hallo@wagnerdominik.at">hallo@wagnerdominik.at</a></li>
+      {{ with site.GetPage "/impressum" }}<li><a href="{{ .RelPermalink }}">{{ i18n "imprint" }}</a></li>{{ end }}
+    </ul>
   </div>
 </footer>

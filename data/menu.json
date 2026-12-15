@@ -1,7 +1,7 @@
 {
   "01": {
-    "key": "home",
-    "url": "/"
+    "key": "portfolio",
+    "url": "/#projects"
   },
   "02": {
     "key": "photos",

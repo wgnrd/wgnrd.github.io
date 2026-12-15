@@ -1,18 +1,17 @@
-<section class="photos photo_strip">
-  <div class="wrapper">
-    <h2 class="section_header">{{ i18n "photos" }}</h2>
-    {{ $photosSlice := slice }}
-    {{ range . }}{{ $photosSlice = $photosSlice | append . }}{{ end }}
-    <div class="photo_strip_grid">
-      {{ range $i, $p := first 5 (sort $photosSlice "date" "desc") }}
-      {{ $img := resources.Get (printf "photos/%s" $p.imageName) }}
-      {{ $thumb := cond (eq $i 0) ($img.Fill "1000x1250 webp q80 Smart") ($img.Fill "500x500 webp q75 Smart") }}
-      <a href="{{ "photos/" | relLangURL }}#{{ $p.imageName | urlize }}" class="photo_strip_item{{ if eq $i 0 }} photo_strip_lead{{ end }}">
-        <img src="{{ $thumb.RelPermalink }}" alt="" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" decoding="async" />
-        <span class="photo_strip_caption">{{ $p.description }}</span>
-      </a>
-      {{ end }}
-    </div>
-    <a href="{{ "photos/" | relLangURL }}" class="photo_strip_more">{{ i18n "allPhotos" }} &rarr;</a>
+<section class="photo_strip wrapper" aria-labelledby="photos_head">
+  <span class="sheet_circle grid_on" aria-hidden="true"></span>
+  <h2 class="section_head" id="photos_head">{{ i18n "photos" }}<span class="section_head_dot" aria-hidden="true">.</span></h2>
+  {{ $photosSlice := slice }}
+  {{ range . }}{{ $photosSlice = $photosSlice | append . }}{{ end }}
+  <div class="photo_strip_grid">
+    {{ range $i, $p := first 5 (sort $photosSlice "date" "desc") }}
+    {{ $img := resources.Get (printf "photos/%s" $p.imageName) }}
+    {{ $thumb := cond (eq $i 0) ($img.Fill "1000x1000 webp q80 Smart") ($img.Fill "500x500 webp q75 Smart") }}
+    <a href="{{ "photos/" | relLangURL }}#{{ $p.imageName | urlize }}" class="photo_strip_item{{ if eq $i 0 }} photo_strip_lead{{ end }}">
+      <img src="{{ $thumb.RelPermalink }}" alt="" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" decoding="async" />
+      <span class="photo_strip_caption">{{ $p.description }}</span>
+    </a>
+    {{ end }}
   </div>
+  <a href="{{ "photos/" | relLangURL }}" class="text_link photo_strip_more">{{ i18n "allPhotos" }}&nbsp;{{ partial "icon-arrow.html" }}</a>
 </section>

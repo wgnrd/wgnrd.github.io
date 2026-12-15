@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "assets/css/tokens.scss"
+        ],
+        "createdAt": "2026-12-15T08:26:55.823Z",
+        "reason": "brief pinned: user asked for earthy red, green and beige tones (2026-12-15 redesign request)"
+      }
+    ]
+  }
+}

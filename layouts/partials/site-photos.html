@@ -1,14 +1,22 @@
 <section class="photos">
   <div class="wrapper">
-    <h1 class="section_header">{{ i18n "photos" }}</h1>
-    <p class="photos_headline">{{ i18n "photosHeadline" }}</p>
+    <div class="photos_head">
+      <span class="sheet_circle grid_on" aria-hidden="true"></span>
+      <h1 class="page_title">{{ i18n "photos" }}<span class="section_head_dot" aria-hidden="true">.</span></h1>
+      <p class="page_lead">{{ i18n "photosHeadline" }}</p>
+    </div>
     <div class="photos_cards">
       {{ $photosSlice := slice }}
       {{ range $key, $value := . }}{{ $photosSlice = $photosSlice | append $value }}{{ end }}
-      {{/* imageName includes the extension; photos live in static/images/ */}}
+      {{/* imageName includes the extension; static/images/ is mounted as assets/photos/ for resizing */}}
       {{ range sort $photosSlice "date" "desc" }}
+      {{ $img := resources.Get (printf "photos/%s" .imageName) }}
+      {{ $thumb := $img.Resize "800x webp q78" }}
+      {{ $full := $img.Resize "2000x webp q82" }}
       <div class="card" id="{{ .imageName | urlize }}">
-        <img src="{{ printf "/images/%s" .imageName }}" alt="{{ .description }}" class="card_image" loading="lazy" />
+        <button type="button" class="card_open" aria-haspopup="dialog" aria-label="{{ i18n "openPhoto" (dict "Title" .description) }}">
+          <img src="{{ $thumb.RelPermalink }}" data-full="{{ $full.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .description }}" class="card_image" loading="lazy" decoding="async" />
+        </button>
         <div class="card_body">
           <div class="card_date">{{ time.Format ":date_long" .date }}</div>
           <div class="card_text">{{ .description }}</div>
@@ -17,5 +25,12 @@
       {{ end }}
     </div>
   </div>
+  <dialog class="photo_modal" aria-labelledby="photo_modal_description">
+    <button type="button" class="photo_modal_close" aria-label="{{ i18n "close" }}">&times;</button>
+    <div class="photo_modal_info">
+      <div class="photo_modal_date"></div>
+      <div class="photo_modal_description" id="photo_modal_description"></div>
+    </div>
+  </dialog>
 </section>
 

@@ -5,11 +5,12 @@
     <title>{{ .Site.Title }} – {{ i18n "homeTagline" }}</title>
   </head>
   <body>
-    <main id="main-content" class="main-content">
+    {{ partial "site-header.html" . }}
+    <main id="main-content">
       {{ partial "site-hero.html" . }}
       {{ partial "site-portfolio.html" .Site.Data.portfolio }}
       {{ partial "site-photo-strip.html" .Site.Data.photos }}
     </main>
-    {{ partial "site-footer.html" }}
+    {{ partial "site-footer.html" . }}
   </body>
 </html>

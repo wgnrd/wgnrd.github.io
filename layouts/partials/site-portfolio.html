@@ -1,38 +1,31 @@
-<section class="portfolio" id="portfolio">
-  <div class="wrapper">
-    <h2 class="section_header">{{ i18n "portfolio" }}</h2>
-    <!-- order comes from the data keys: the first project is featured, the next two are main, the rest are "earlier" -->
-    {{ $projects := slice }}
-    {{ range . }}{{ $projects = $projects | append . }}{{ end }}
+<section class="projects wrapper" id="projects" aria-labelledby="projects_head">
+  <h2 class="section_head" id="projects_head">{{ i18n "portfolio" }}<span class="section_head_dot" aria-hidden="true">.</span></h2>
+  {{/* order comes from the data keys: the first three are shown with a screenshot, the rest are listed */}}
+  {{ $projects := slice }}
+  {{ range . }}{{ $projects = $projects | append . }}{{ end }}
 
-    <div class="portfolio_lead">
-      {{ range first 1 $projects }}
-      {{ partial "portfolio-card.html" (dict "p" . "size" "1200x900" "class" "card card_featured") }}
-      {{ end }}
-      {{ range first 2 (after 1 $projects) }}
-      {{ partial "portfolio-card.html" (dict "p" . "size" "800x600" "class" "card") }}
-      {{ end }}
-    </div>
-
-    {{ with after 3 $projects }}
-    <h3 class="portfolio_earlier_header">{{ i18n "earlier" }}</h3>
-    <ul class="portfolio_earlier">
-      {{ range . }}
-      {{ $title := index . (printf "title_%s" site.Language.Lang) | default .title }}
-      {{ $text := index . (printf "text_%s" site.Language.Lang) | default .text }}
-      {{ $image := (resources.Get (printf "images/%s.png" .imageName)).Fill "160x160" }}
-      <li class="earlier_item">
-        <img src="{{ $image.RelPermalink }}" alt="{{ i18n "screenshotOf" (dict "Title" $title) }}" width="80" height="80" class="earlier_image" />
-        <div>
-          <h4 class="earlier_title">{{ $title }} <span class="card_year">{{ .year }}</span></h4>
-          <p class="earlier_text">{{ $text }}</p>
-          {{ $demo := i18n "demo" }}{{ if .demoChromeOnly }}{{ $demo = printf "%s (%s)" $demo (i18n "chromeOnly") }}{{ end }}
-          <a href="{{ .demoUrl }}" class="earlier_link" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if .demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}">{{ $demo }}</a>
-          <a href="{{ .codeUrl }}" class="earlier_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
-        </div>
-      </li>
-      {{ end }}
-    </ul>
-    {{ end }}
+  <div class="project_grid">
+    {{ range $i, $p := first 3 $projects }}{{ partial "portfolio-card.html" (dict "p" $p "lead" (eq $i 0)) }}{{ end }}
   </div>
+
+  {{ with after 3 $projects }}
+  <h3 class="register_head">{{ i18n "earlier" }}</h3>
+  <ul class="register">
+    {{ range $i, $p := . }}
+    {{ $title := index $p (printf "title_%s" site.Language.Lang) | default $p.title }}
+    {{ $text := index $p (printf "text_%s" site.Language.Lang) | default $p.text }}
+    <li class="register_item">
+      <span class="year">{{ $p.year }}</span>
+      <div>
+        <h4 class="register_title">{{ $title }}</h4>
+        <p class="register_text">{{ $text }}</p>
+      </div>
+      <div class="register_actions">
+        <a href="{{ $p.demoUrl }}" class="text_link" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}</a>
+        <a href="{{ $p.codeUrl }}" class="text_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
 </section>

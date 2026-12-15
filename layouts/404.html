@@ -2,23 +2,28 @@
 <html lang="{{ site.Language.Lang }}">
   <head>
     {{ partial "site-head.html" . }}
+    {{ if eq site.Language.Lang "en" }}
+    <script>if (location.pathname.startsWith('/de/')) location.replace('/de/404.html');</script>
+    {{ end }}
     <title>404 – {{ .Site.Title }}</title>
   </head>
   <body>
-    <main id="main-content" class="main-content">
-      <header class="hero hero_compact">
-        {{ partial "site-header.html" . }}
-        <div class="hero_inner">
-          <div class="hero_content">
-            <h1 class="hero_heading">{{ i18n "notFoundTitle" }}</h1>
-            <p class="hero_lead">{{ i18n "notFoundText" }}</p>
-            <div class="hero_links">
-              <a href="{{ "/" | relLangURL }}" class="hero_button hero_button_primary">{{ i18n "backHome" }}</a>
-              <a href="{{ "photos/" | relLangURL }}" class="hero_button">{{ i18n "photos" }}</a>
-            </div>
+    {{ partial "site-header.html" . }}
+    <main id="main-content">
+      <section class="hero hero_compact wrapper">
+        <div class="hero_text">
+          <h1 class="hero_heading">{{ i18n "notFoundTitle" }}</h1>
+          <p class="hero_place">{{ i18n "notFoundText" }}</p>
+          <div class="actions">
+            <a href="{{ "/" | relLangURL }}" class="btn">{{ i18n "backHome" }} <span class="btn_mark" aria-hidden="true">{{ partial "icon-arrow.html" }}</span></a>
+            <a href="{{ "photos/" | relLangURL }}" class="text_link">{{ i18n "photos" }}</a>
           </div>
         </div>
-      </header>
+        <div class="hero_work" aria-hidden="true">
+          <span class="hero_circle form form_circle"></span>
+          <span class="hero_triangle form form_triangle"></span>
+        </div>
+      </section>
     </main>
     {{ partial "site-footer.html" . }}
   </body>
