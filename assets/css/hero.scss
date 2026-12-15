@@ -17,8 +17,21 @@ main {
   :focus-visible {
     outline-color: var(--on-band);
   }
+  // the underline is drawn by hand here too: a 1px rule on a strip of band colour,
+  // so a terrace passing under a link breaks off instead of merging with the underline
   .text_link {
     color: var(--on-band);
+    text-decoration: none;
+    --rule: 1px;
+    --rule-color: var(--on-band);
+    background-image: linear-gradient(var(--rule-color), var(--rule-color)), linear-gradient(var(--band), var(--band));
+    background-repeat: no-repeat;
+    background-size: 100% var(--rule), calc(100% + 8px) 8px;
+    background-position: 0 calc(50% + 14px), -4px calc(50% + 14px);
+    &:hover {
+      --rule: 2px;
+      --rule-color: var(--red);
+    }
   }
 }
 
@@ -34,24 +47,30 @@ main {
   padding-bottom: 7 * $u;
 }
 
-// the lines run behind the words, softened to a haze where the text sits
+// the pen the visitor holds: spans the whole band behind the words, drawn by assets/js/ink.js
+.ink_canvas {
+  position: absolute;
+  z-index: -1;
+  top: -4 * $u;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: calc(100% + 11 * #{$u});
+  pointer-events: none;
+  filter: url(#rough-0);
+}
+
+// the lines break off short of the words, like the W: every letter carries a band-coloured
+// outline painted under its fill, which wipes the terraces just around the glyph
 .band .hero_text {
-  position: relative;
-  isolation: isolate;
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    // reaches well past the left edge so the haze fades in as slowly there as it fades out on the right
-    inset: -3 * $u -6 * $u -6 * $u -16 * $u;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent),
-      linear-gradient(to bottom, transparent, #000 18%, #000 66%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent),
-      linear-gradient(to bottom, transparent, #000 18%, #000 66%, transparent);
-    mask-composite: intersect;
+  paint-order: stroke fill;
+  // 3px of clearance on small text: enough to break a line, and it stays clear of the link underline
+  -webkit-text-stroke: 6px var(--band);
+  .hero_heading {
+    -webkit-text-stroke-width: 0.16em;
+  }
+  // the stamp sits on its own red ground; an outline there would cut into the red
+  .stamp {
+    -webkit-text-stroke: 0;
   }
 }
 
@@ -144,25 +163,37 @@ main {
   }
 }
 
+// the W signs the whole band: large, behind the words, bleeding off the right edge
 .hero_sign {
-  justify-self: end;
-  position: relative;
-  isolation: isolate;
+  position: absolute;
+  z-index: -1;
+  top: $u;
+  right: -6 * $u;
+  width: 26 * $u;
+  max-width: 54vw;
 }
 
 .hero_w {
   display: block;
-  width: 11 * $u;
-  margin-top: $u;
+  width: 100%;
+  height: auto;
   overflow: visible;
   path {
     fill: none;
-    stroke: var(--on-band);
-    stroke-width: 11;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 1;
-    animation: draw-1 1.4s 0.2s $ease-settle both;
+    animation: draw-1 2.6s 0.2s $ease-settle both;
+  }
+  .hero_w_ink {
+    stroke: var(--on-band);
+    stroke-width: 5;
+    opacity: 0.75;
+  }
+  // the gap: band colour, a few pen widths wider than the ink, wiping the terraces under the stroke
+  .hero_w_gap {
+    stroke: var(--band);
+    stroke-width: 15;
   }
 }
 
@@ -179,21 +210,21 @@ main {
     padding-top: 2 * $u;
     padding-bottom: 7 * $u;
   }
-  // on a phone the W signs off under the links, over the terraces, with its own haze
-  .hero_sign::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -2 * $u;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
-    mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  // on a phone the W signs off small under the links, over the terraces
+  .hero_sign {
+    position: static;
+    justify-self: end;
+    width: 7 * $u;
+    margin: -$u $u 0 0;
   }
   .hero_w {
-    width: 7 * $u;
-    margin-top: -$u;
-    margin-right: $u;
+    .hero_w_ink {
+      stroke-width: 11;
+      opacity: 1;
+    }
+    .hero_w_gap {
+      stroke-width: 27;
+    }
   }
   .terraces {
     height: 16 * $u;

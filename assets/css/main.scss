@@ -19,6 +19,15 @@ body {
   background-size: $u $u;
   background-position: -1px -1px;
   -webkit-font-smoothing: antialiased;
+  // everything speaks in lowercase, except the greeting band and the photos' own names
+  text-transform: lowercase;
+}
+
+.band,
+.photo_strip_caption,
+.card_text,
+.photo_modal_description {
+  text-transform: none;
 }
 
 ::selection {
@@ -76,6 +85,10 @@ h3 {
 }
 
 @media (max-width: $narrow) {
+  .stitch {
+    left: $u;
+    width: calc(100% - 2 * #{$u});
+  }
   .wrapper {
     padding: 0 $u;
   }
@@ -132,6 +145,39 @@ h3 {
   gap: 1.5 * $u;
 }
 
+// the language switch: a two-part box one unit high, like the theme track; the current language is inked
+.lang_seg {
+  display: inline-flex;
+  align-self: center;
+  height: $u;
+  border: 2px solid var(--ink);
+  box-sizing: border-box;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 20px;
+  > * {
+    width: 22px;
+    text-align: center;
+  }
+}
+.lang_on {
+  background: var(--ink);
+  color: var(--ground);
+}
+.lang_off {
+  position: relative;
+  text-decoration: none;
+  // a 44px tall tap target around the small half
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -10px -4px;
+  }
+  &:hover {
+    background: var(--ground-deep);
+  }
+}
+
 .nav_item {
   padding: 10px 0;
   text-decoration: none;
@@ -153,7 +199,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   align-self: center;
-  // a 44px tap area around the 24px track
+  // a 44px tap area around the 24px track, named by one quiet word
   min-height: 44px;
   padding: 0 4px;
   gap: 8px;
@@ -166,6 +212,14 @@ h3 {
     width: 1px;
     height: 1px;
   }
+}
+
+.theme_word {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+html[data-theme='dark'] .theme_word {
+  color: var(--ink);
 }
 
 .theme_track {
@@ -258,6 +312,9 @@ h3 {
     text-decoration-thickness: 2px;
     text-decoration-color: var(--red);
   }
+  .icon_external {
+    margin-left: 4px;
+  }
 }
 
 // ---------- section heads ----------
@@ -273,6 +330,25 @@ $serif: 'Gloock', Georgia, serif;
   line-height: 1.05;
 }
 
+// a stitched seam in the top padding of a section: separates without adding height
+.stitch {
+  position: absolute;
+  top: 2 * $u;
+  // inside the wrapper's padding, so the seam lines up with the content edges
+  left: 2 * $u;
+  width: calc(100% - 4 * #{$u});
+  height: 8px;
+  overflow: visible;
+  filter: url(#rough-0);
+  path {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2;
+    stroke-dasharray: 12 8;
+    stroke-linecap: round;
+  }
+}
+
 .section_head_dot {
   color: var(--red);
 }
@@ -284,7 +360,11 @@ $serif: 'Gloock', Georgia, serif;
 // ---------- footer: the green structure block closes the page ----------
 .site_footer {
   margin-top: 5 * $u;
-  background: var(--band);
+  background-color: var(--band);
+  // the same faint notebook grid as the band; gridalign.js keeps it on the page grid
+  background-image: radial-gradient(circle, var(--dot-on-band) 1.1px, transparent 1.5px);
+  background-size: $u $u;
+  background-position: -1px -1px;
   color: var(--on-band);
   .wrapper {
     display: grid;
