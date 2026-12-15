@@ -2,14 +2,14 @@
 <html lang="{{ site.Language.Lang }}">
   <head>
     {{ partial "site-head.html" . }}
-    <title>{{ .Title }} - {{ .Site.Title }}</title>
+    <title>{{ .Title }} – {{ .Site.Title }}</title>
   </head>
   <body>
-    <main id="main-content" class="main-content">
-      {{ partial "site-header.html" . }}
+    {{ partial "site-header.html" . }}
+    <main id="main-content">
       {{ partial "site-photos.html" .Site.Data.photos }}
     </main>
-    {{ partial "site-footer.html" }}
+    {{ partial "site-footer.html" . }}
     {{ $photoModalJs := resources.Get "js/photomodal.js" | minify | fingerprint }}
     <script defer src="{{ $photoModalJs.Permalink }}"></script>
   </body>

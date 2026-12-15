@@ -1,202 +1,291 @@
-@import 'def_color.scss';
-
-// short enough that the first project peeks above the fold
-.hero {
-  min-height: 72vh;
+// ---------- first viewport: the worktable composition ----------
+// forms may bleed off the page edge; main clips them at the viewport
+main {
+  overflow-x: clip;
 }
 
-.hero_inner {
-  min-height: 60vh;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: start;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: calc(1rem + (7) * ((100vw - 5em) / (45)));
-  padding-right: calc(1rem + (7) * ((100vw - 5rem) / (45)));
-}
-
-.hero_content {
-  flex-grow: 2;
-  padding-left: 5px;
-}
-
-.greeting {
-  display: inline-block;
-  font-family: 'Dancing Script', cursive;
-  font-size: 1.4em;
-  transform: rotate(-5deg);
-  transform-origin: bottom left;
-}
-
-// serif sentence; the glitch word keeps the heavy sans as the accent
-.hero_heading {
-  font-family: 'Young Serif', Georgia, serif;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  font-size: unquote('clamp(2.25rem, 1.5rem + 3vw, 3rem)');
-  text-wrap: balance;
-  margin: 0.1em 0 0;
+// ---------- the green band: greeting over hand-drawn Wachau terraces ----------
+.band {
   position: relative;
-}
-
-// animating the logo
-.hero_logo {
-  stroke-dasharray: 800;
-  stroke-dashoffset: 800;
-  animation: draw 0.5s linear forwards;
-  stroke: var(--color-logo);
-}
-
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
+  overflow: hidden;
+  background-color: var(--band);
+  // the notebook grid continues under the band, very faint; columns line up with the page
+  background-image: radial-gradient(circle, var(--dot-on-band) 1.1px, transparent 1.5px);
+  background-size: $u $u;
+  background-position: -1px -1px;
+  color: var(--on-band);
+  :focus-visible {
+    outline-color: var(--on-band);
+  }
+  .text_link {
+    color: var(--on-band);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero_logo {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .glitchy:hover:before,
-  .glitchy:hover:after {
-    animation: none !important;
-  }
-}
-
-@media (max-width: 710px) {
-  .hero_illustration {
-    display: none;
-  }
-  // same 1rem gutter as .wrapper so hero, headings and cards share one left edge
-  .hero_inner {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  .hero_content {
-    padding-left: 0;
-  }
-}
-
-// creating the glitchy animation.
-// spawning two pseudo elements in different colors below the actual element
-// on hover these two elements are translating around the actual element
-.glitchy {
-  font-family: 'Be Vietnam Pro', sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+.band_inner {
   position: relative;
-  color: var(--color-glitch-word);
-  text-decoration: none;
-  margin: 0;
-  display: inline-block;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 2 * $u;
+  align-items: start;
+  padding-top: 3 * $u;
+  // room for the terraces to step down under the text
+  padding-bottom: 7 * $u;
+}
 
-  &:before,
-  &:after {
-    display: block;
-    content: attr(data) / '';
+// the lines run behind the words, softened to a haze where the text sits
+.band .hero_text {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    opacity: 0.8;
-  }
-  &:after {
-    color: $fire-opal;
-    z-index: -2;
-    transform: translate(3px, 2px);
-  }
-  &:before {
-    color: $capri;
     z-index: -1;
-    transform: translate(-3px, -2px);
-  }
-  &:hover {
-    &:before {
-      animation: glitchy-animation 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)
-        both 2;
-    }
-    &:after {
-      animation: glitchy-animation 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)
-        reverse both 2;
-    }
+    // reaches well past the left edge so the haze fades in as slowly there as it fades out on the right
+    inset: -3 * $u -6 * $u -6 * $u -16 * $u;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent),
+      linear-gradient(to bottom, transparent, #000 18%, #000 66%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent),
+      linear-gradient(to bottom, transparent, #000 18%, #000 66%, transparent);
+    mask-composite: intersect;
   }
 }
 
-@keyframes glitchy-animation {
-  0% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(-5px, 5px);
-  }
-  40% {
-    transform: translate(-5px, -5px);
-  }
-  60% {
-    transform: translate(5px, 5px);
-  }
-  80% {
-    transform: translate(5px, -5px);
-  }
-  to {
-    transform: translate(0);
-  }
+.hero_heading {
+  margin: 0;
+  font-family: $serif;
+  font-weight: 400;
+  font-size: unquote('clamp(2.5rem, 1.2rem + 4vw, 4.75rem)');
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+// the rubber stamp: used once, for the greeting on the band
+.stamp {
+  display: inline-block;
+  padding: 0.02em 0.18em 0.06em 0.12em;
+  font-family: $serif;
+  font-weight: 400;
+  background: var(--red);
+  color: var(--on-red);
+  font-style: italic;
+  // a double ink rule inside the block, like the frame on a stamp
+  box-shadow: inset 0 0 0 0.05em var(--red), inset 0 0 0 0.08em var(--on-red);
+  transform: rotate(-4deg);
+  transform-origin: 30% 60%;
+  filter: url(#rough-stamp);
+}
+
+.hero_greet {
+  margin: 0 0.06em 0 -0.12em;
+}
+
+.hero_place {
+  margin: 2 * $u 0 0;
+  max-width: 34ch;
+  font-size: 1.25rem;
 }
 
 .hero_links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+  gap: 0 $u;
+  margin: $u 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.hero_button {
-  display: inline-flex;
+// pen lines: drawn once, then the ink keeps a slight tremble
+.rough {
+  // the still frame, also what reduced motion keeps
+  filter: url(#rough-0);
+  animation: boil 1.5s steps(1) infinite;
+}
+@keyframes boil {
+  0% {
+    filter: url(#rough-0);
+  }
+  33% {
+    filter: url(#rough-1);
+  }
+  66% {
+    filter: url(#rough-2);
+  }
+}
+
+.terraces {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22 * $u;
+  overflow: visible;
+  // still: one rough pen frame, no tremble; only the W moves
+  filter: url(#rough-0);
+  path {
+    fill: none;
+    stroke: var(--on-band);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .terrace {
+    stroke-width: 2.25;
+    opacity: 0.6;
+  }
+  // vine rows: one stock every few steps along the terrace
+  .vines {
+    stroke-width: 3.5;
+    stroke-dasharray: 0.1 13;
+    opacity: 0.5;
+  }
+}
+
+.hero_sign {
+  justify-self: end;
+  position: relative;
+  isolation: isolate;
+}
+
+.hero_w {
+  display: block;
+  width: 11 * $u;
+  margin-top: $u;
+  overflow: visible;
+  path {
+    fill: none;
+    stroke: var(--on-band);
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: draw-1 1.4s 0.2s $ease-settle both;
+  }
+}
+
+@keyframes draw-1 {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (max-width: $wide) {
+  .band_inner {
+    grid-template-columns: 1fr;
+    gap: $u;
+    padding-top: 2 * $u;
+    padding-bottom: 7 * $u;
+  }
+  // on a phone the W signs off under the links, over the terraces, with its own haze
+  .hero_sign::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2 * $u;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
+    mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  }
+  .hero_w {
+    width: 7 * $u;
+    margin-top: -$u;
+    margin-right: $u;
+  }
+  .terraces {
+    height: 16 * $u;
+  }
+}
+
+// ---------- 404: a compact composition on the linen ----------
+.hero {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 2 * $u;
+  align-items: start;
+  padding-top: 4 * $u;
+  .hero_text {
+    padding-top: 2 * $u;
+  }
+}
+
+.hero_work {
+  --k: #{$u};
+  position: relative;
+}
+
+.hero_circle {
+  position: absolute;
+  animation: settle-x 1.2s $ease-settle both;
+}
+
+.hero_triangle {
+  position: absolute;
+}
+
+.year {
+  font-family: 'Jost', Futura, 'Century Gothic', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.2rem;
-  border: 2px solid var(--color-hero-text);
-  border-radius: 999px;
-  color: var(--color-hero-text);
-  font-weight: 400;
-  font-size: 1.05rem;
-  text-decoration: none;
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  &:hover {
-    background-color: var(--color-hero-text);
-    color: var(--color-hero-background);
+  gap: 8px $u;
+  margin-top: $u;
+}
+
+@media (max-width: $wide) {
+  .hero {
+    grid-template-columns: 1fr;
   }
-  &:focus-visible {
-    outline: 3px solid var(--color-hero-text);
-    outline-offset: 3px;
+  .hero .hero_text {
+    padding-top: 0;
   }
 }
 
-.hero_button_primary {
-  background-color: var(--color-hero-text);
-  color: var(--color-hero-background);
-  &:hover {
-    background-color: transparent;
-    color: var(--color-hero-text);
-  }
-}
-
-
-
-// 404: same hero world, shorter
+// ---------- compact composition for the 404 ----------
 .hero_compact {
-  min-height: 70vh;
+  grid-template-columns: 6fr 6fr;
+  .hero_work {
+    height: 18 * $u;
+  }
+  .hero_circle {
+    left: calc(var(--k) * 4);
+    top: var(--k);
+    width: calc(var(--k) * 16);
+    height: calc(var(--k) * 16);
+  }
+  .hero_triangle {
+    left: calc(var(--k) * 8);
+    top: calc(var(--k) * 6);
+    font-size: calc(var(--k) * 6);
+  }
 }
 
-.hero_lead {
-  font-size: 1.25rem;
-  font-weight: 400;
-  max-width: 40ch;
-  margin: 1rem 0 0;
+@media (max-width: $wide) {
+  .hero_compact {
+    grid-template-columns: 1fr;
+  }
+  .hero_compact .hero_work {
+    height: calc(var(--k) * 14);
+  }
+  .hero_compact .hero_circle {
+    left: calc(var(--k) * 5);
+    width: calc(var(--k) * 13);
+    height: calc(var(--k) * 13);
+  }
+  .hero_compact .hero_triangle {
+    left: calc(var(--k) * 7);
+    top: calc(var(--k) * 4);
+    font-size: calc(var(--k) * 5);
+  }
 }

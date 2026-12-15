@@ -1,165 +1,119 @@
-@import 'def_color.scss';
-
-// Photos-specific color variables for better harmony
-.photos {
-  // Light mode colors
-  --photos-bg: #fef5e7; // Warm cream background (softer than yellow)
-  --photos-accent: #7d6340; // Warm brown/burgundy for accents
-  --photos-card-bg: #faf8f3; // Warm cream for cards (instead of cool gray)
-  --photos-text: #3d3528; // Warm dark brown for text
-  --photos-subtitle: #6b5b3d; // Muted warm brown for subtitle
-  --photos-title: #4a3f2f; // Warm dark brown for main title
-  
-  background-color: var(--photos-bg);
+// ---------- photos page: prints pinned to the worktable ----------
+.photos_head {
+  padding-top: 3 * $u;
 }
 
-// Dark mode colors - inverse palette that complements dark red navbar
-@mixin photos-dark {
-  --photos-bg: #2a1f1f; // Dark warm brown/red background
-  --photos-accent: #c49a6a; // Warm golden brown for accents
-  --photos-card-bg: #352828; // Dark warm brown for cards
-  --photos-text: #e8ddd4; // Light warm cream for text
-  --photos-subtitle: #d4b896; // Muted warm beige for subtitle
-  --photos-title: #e8ddd4; // Light warm cream for main title
-}
-html[data-theme='dark'] .photos {
-  @include photos-dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .photos {
-    @include photos-dark;
-  }
-}
-
-.photos .section_header {
-  color: var(--photos-title);
-}
-
-.photos_headline {
-  padding: 0 3rem 2rem 2rem;
-  font-size: 1.5rem;
-  font-style: italic;
-  color: var(--photos-subtitle);
-  margin: 0;
-  font-weight: 400;
-}
-
-@media (max-width: 710px) {
-  .photos_headline {
-    padding: 0 0 2rem;
-  }
-  
-  .photos .wrapper {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-// Reduce wrapper padding at medium screen sizes to use more space (photos only)
-@media (max-width: 1400px) and (min-width: 800px) {
-  .photos .wrapper {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
-// masonry: every photo keeps its own aspect ratio, no card chrome
 .photos_cards {
   columns: 3 16rem;
-  column-gap: 1.5rem;
-  padding: 0 2rem 4rem;
+  column-gap: $u;
+  margin-top: 2 * $u;
 }
 
 .photos .card {
-  display: block;
   break-inside: avoid;
+  margin: 0 0 2 * $u;
+}
+
+.photos .card_open {
+  display: block;
   width: 100%;
-  margin: 0 0 1.75rem;
+  padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: zoom-in;
+  &:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
 }
 
 .photos .card_image {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 6px;
-  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.8s $ease-settle;
 }
 
-.photos .card:hover .card_image {
-  opacity: 0.88;
+.photos .card_open:hover .card_image {
+  transform: translate(-4px, -4px);
 }
 
 .photos .card_body {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
-  padding: 0.5rem 0 0;
-  color: var(--photos-text);
+  gap: 0 $u;
+  padding-top: 8px;
 }
 
 .photos .card_text {
   order: -1;
-  margin: 0;
-  font-family: 'Young Serif', Georgia, serif;
-  font-size: 1.05rem;
-  color: var(--photos-title);
+  font-weight: 500;
 }
 
 .card_date {
-  margin: 0;
-  color: var(--photos-accent);
-  font-size: 0.8rem;
-  font-weight: 400;
-  white-space: nowrap;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 710px) {
-  .photos_cards {
-    padding: 0 0 3rem;
+// ---------- photo dialog: one print under the lamp ----------
+.photo_modal {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ece4d3;
+  overflow: auto;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: photo_modal_in 0.5s $ease-settle;
+  }
+
+  &::backdrop {
+    background-color: rgba(24, 22, 18, 0.94);
   }
 }
 
-// Photo modal styles
-.photo_modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.9);
-  overflow: auto;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.photo_modal_active {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  opacity: 1;
+@keyframes photo_modal_in {
+  from {
+    transform: translateY(12px);
+  }
 }
 
 .photo_modal_close {
   position: absolute;
-  top: 2rem;
-  right: 3rem;
-  color: #fff;
-  font-size: 3rem;
-  font-weight: bold;
-  cursor: pointer;
-  z-index: 1001;
+  top: $u;
+  right: $u;
+  display: grid;
+  place-items: center;
+  width: 2 * $u;
+  height: 2 * $u;
+  padding: 0;
+  border: 2px solid #ece4d3;
+  background: none;
+  color: #ece4d3;
+  font: inherit;
+  font-size: 1.75rem;
   line-height: 1;
-  transition: transform 0.2s ease;
-  
+  cursor: pointer;
+  transition: background-color 0.3s $ease-settle, color 0.3s $ease-settle;
   &:hover {
-    transform: scale(1.2);
+    background: #ece4d3;
+    color: #1f2418;
+  }
+  &:focus-visible {
+    outline: 2px solid #ece4d3;
+    outline-offset: 3px;
   }
 }
 
@@ -167,75 +121,75 @@ html[data-theme='dark'] .photos {
   max-width: 90%;
   max-height: 80vh;
   object-fit: contain;
-  margin: 2rem auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  margin: 2 * $u auto $u;
 }
 
 .photo_modal_info {
-  color: #fff;
-  text-align: center;
-  padding: 1rem 2rem 2rem;
-  max-width: 90%;
-}
-
-.photo_modal_date {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 0.5rem;
+  display: flex;
+  gap: $u;
+  align-items: baseline;
+  padding: 0 $u 2 * $u;
 }
 
 .photo_modal_description {
-  font-size: 1.2rem;
-  font-weight: 400;
+  order: -1;
+  font-size: 1.35rem;
+  font-weight: 500;
 }
 
-@media (max-width: 710px) {
-  .photo_modal_close {
-    top: 1rem;
-    right: 1.5rem;
-    font-size: 2.5rem;
-  }
-  
-  .photo_modal_image {
-    max-width: 95%;
-    max-height: 70vh;
-  }
-  
-  .photo_modal_info {
-    padding: 1rem;
-  }
-  
-  .photo_modal_description {
-    font-size: 1rem;
-  }
+.photo_modal_date {
+  color: #b5ab99;
+  font-variant-numeric: tabular-nums;
 }
 
-
-// homepage strip of the latest photos: one lead image, four smaller
-.photo_strip {
-  padding-bottom: 4rem;
-  background-color: var(--color-portfolio-background);
-  .section_header {
-    color: var(--color-hero-text);
-  }
-}
-
+// ---------- homepage strip: the latest prints ----------
 .photo_strip_grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 1rem;
-  padding: 2rem 2rem 1.5rem;
+  grid-template-columns: repeat(12, 1fr);
+  gap: $u;
+  margin-top: 2 * $u;
+}
+
+.photo_strip_item {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 0.8s $ease-settle;
+  }
+  &:hover img,
+  &:focus-visible img {
+    transform: translate(-4px, -4px);
+  }
 }
 
 .photo_strip_lead {
+  grid-column: span 6;
   grid-row: span 2;
+  img {
+    flex: 1;
+    min-height: 0;
+  }
 }
 
-@media (max-width: 900px) {
-  .photo_strip_grid {
-    grid-template-columns: 1fr 1fr;
-    padding: 1.5rem 0 1rem;
+.photo_strip_caption {
+  font-weight: 500;
+}
+
+.photo_strip_more {
+  margin-top: $u;
+}
+
+@media (max-width: $wide) {
+  .photo_strip_item {
+    grid-column: span 6;
   }
   .photo_strip_lead {
     grid-column: 1 / -1;
@@ -243,73 +197,52 @@ html[data-theme='dark'] .photos {
   }
 }
 
-.photo_strip_item {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: var(--color-hero-text);
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    flex: 1;
-    min-height: 0;
-    object-fit: cover;
-    aspect-ratio: 1;
-    border-radius: 12px;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  &:hover img {
-    transform: scale(1.02);
-  }
-  &:focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 4px;
-    border-radius: 12px;
-  }
+// a sheet of prints: a red disc bleeds off the edge behind the first row, crossed by one line
+.photo_strip,
+.photos_head {
+  position: relative;
 }
-
-.photo_strip_lead img {
-  aspect-ratio: auto;
+.sheet_circle {
+  position: absolute;
+  right: -6 * $u;
+  top: 4 * $u;
+  width: 14 * $u;
+  height: 14 * $u;
+  border-radius: 50%;
+  background-color: var(--red);
+  // the notebook grid runs on across the disc; gridalign.js snaps it to the page grid
+  background-image: radial-gradient(circle, var(--dot-on-red) 1.1px, transparent 1.5px);
+  background-size: $u $u;
 }
-
-@media (max-width: 900px) {
-  .photo_strip_lead img {
-    aspect-ratio: 4 / 5;
+// the crossing line only where nothing sits under it
+.photos_head .sheet_circle {
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 40 * $u;
+    border-top: 1.5px solid var(--ink);
   }
 }
-
-.photo_strip_caption {
-  display: block;
-  margin-top: 0.5rem;
-  font-weight: 400;
-  font-style: italic;
+.photos_head .sheet_circle {
+  top: 0;
+  width: 10 * $u;
+  height: 10 * $u;
 }
-
-.photo_strip_more {
-  display: inline-block;
-  margin-left: 2rem;
-  padding: 0.6rem 0;
-  color: var(--color-hero-text);
-  font-weight: 400;
-  text-underline-offset: 4px;
+.photo_strip_grid,
+.photo_strip .section_head,
+.photos_head .page_title,
+.photos_head .page_lead,
+.photos_cards {
+  position: relative;
+  z-index: 1;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .photo_strip_item img {
-    transition: none;
-  }
-}
-
-// arriving from the homepage strip: mark the photo that was clicked
-.photos .card:target {
-  outline: 3px solid var(--photos-accent);
-  outline-offset: 4px;
-  scroll-margin-top: 2rem;
-}
-
-@media (max-width: 900px) {
-  .photo_strip_more {
-    margin-left: 0;
+@media (max-width: $wide) {
+  .sheet_circle {
+    width: 8 * $u;
+    height: 8 * $u;
+    right: -4 * $u;
+    top: 3 * $u;
   }
 }

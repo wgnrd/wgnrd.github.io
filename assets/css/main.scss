@@ -1,97 +1,405 @@
-@import 'def_color.scss';
+@import 'tokens.scss';
 @import 'fonts.scss';
 
+// ---------- base: the worktable ----------
+html {
+  scrollbar-color: var(--ink-soft) var(--ground);
+}
+
 body {
-  font-family: 'Be Vietnam Pro', sans-serif;
-  font-weight: 200;
-  background-color: var(--color-hero-background);
-  color: var(--color-hero-text);
-  margin: 0px;
-}
-
-.wrapper {
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: calc(1rem + (7) * ((100vw - 5em) / (45)));
-  padding-right: calc(1rem + (7) * ((100vw - 5rem) / (45)));
-}
-
-@media (max-width: 710px) {
-  .wrapper {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-.wrapper-lg {
-  max-width: 95rem;
-}
-
-ul {
-  list-style: none;
-}
-// headings share the hero's serif; Young Serif ships one weight, so no faux bold
-.section_header,
-.card_title,
-.earlier_title,
-.portfolio_earlier_header {
-  font-family: 'Young Serif', Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.section_header {
-  padding: 5rem 3rem 0rem 2rem;
-  font-size: 3rem;
   margin: 0;
-}
-@media (max-width: 710px) {
-  .section_header {
-    padding: 4rem 0 0;
-  }
-}
-
-p,
-.card_text {
-  text-wrap: pretty;
+  font-family: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--ground);
+  // the dotted notebook: one dot per unit
+  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.5px);
+  background-size: $u $u;
+  background-position: -1px -1px;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: var(--color-logo);
-  color: var(--color-card-background);
+  background-color: var(--red);
+  color: var(--on-red);
 }
 
-.menu_item:focus-visible,
-.contact_link:focus-visible,
-.photo_strip_more:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
-  border-radius: 2px;
+img {
+  max-width: 100%;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+// headings and nav are set lowercase, the Bauhaus Kleinschreibung; content stays in normal case
+.lc {
+  text-transform: lowercase;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip_link {
+  position: absolute;
+  left: $u;
+  top: -10 * $u;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--ground);
+  z-index: 10;
+  &:focus {
+    top: $u;
+  }
+}
+
+.wrapper {
+  max-width: 52 * $u;
+  margin: 0 auto;
+  padding: 0 2 * $u;
+}
+
+@media (max-width: $narrow) {
+  .wrapper {
+    padding: 0 $u;
+  }
+}
+
+// the three forms, used as marks and markers
+.form {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.form_circle {
+  border-radius: 50%;
+  background: var(--red);
+}
+.form_square {
+  background: var(--green);
+}
+.form_triangle {
+  width: 0 !important;
+  height: 0 !important;
+  border-left: 0.5em solid transparent;
+  border-right: 0.5em solid transparent;
+  border-bottom: 0.87em solid var(--apricot);
+}
+// hollow ink markers for section heads, so colour keeps its roles
+.form_ring {
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.form_box {
+  border: 2px solid var(--ink);
+}
+
+// ---------- header ----------
+// the name, the words, one switch: nothing decorative
+.site_header {
+  display: flex;
+  align-items: baseline;
+  gap: $u;
+  padding-top: $u;
+  padding-bottom: $u;
+}
+
+.wordmark {
+  margin-right: auto;
+  font-weight: 500;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5 * $u;
+}
+
+.nav_item {
+  padding: 10px 0;
+  text-decoration: none;
+  font-weight: 500;
+  text-underline-offset: 8px;
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  &[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--red);
+  }
+}
+
+// theme switch: a circle by day, a square by night
+.theme_switch {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  // a 44px tap area around the 24px track
+  min-height: 44px;
+  padding: 0 4px;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+}
+
+.theme_track {
+  position: relative;
+  width: 2 * $u;
+  height: $u;
+  border: 2px solid var(--ink);
+  box-sizing: border-box;
+}
+
+.theme_knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--red);
+  transition: transform 0.5s $ease-settle, border-radius 0.5s $ease-settle, background-color 0.5s $ease-settle;
+}
+
+.theme_switch input:checked + .theme_track .theme_knob {
+  transform: translateX($u);
+  border-radius: 0;
+  background: var(--green);
+}
+
+.theme_switch input:focus-visible + .theme_track {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+// one row on a phone: the name and the words; the theme follows the system there
+@media (max-width: $narrow) {
+  .site_header {
+    gap: $u * 0.75;
+  }
+  .wordmark {
+    font-size: 1rem;
+  }
+  .nav {
+    gap: 14px;
+    font-size: 1rem;
+  }
+  .theme_switch {
+    display: none;
+  }
+}
+
+// ---------- actions ----------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 2 * $u;
+  padding: 0 8px 0 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  text-transform: lowercase;
+  background: var(--red);
+  color: var(--on-red);
+  transition: background-color 0.3s $ease-settle;
+  .btn_mark {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--on-red);
+    color: var(--red);
+    transition: transform 0.5s $ease-settle;
+  }
+  &:hover .btn_mark,
+  &:focus-visible .btn_mark {
+    transform: translateX(4px);
+  }
+}
+
+.text_link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2 * $u;
+  font-weight: 500;
+  text-transform: lowercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  &:hover {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--red);
+  }
+}
+
+// ---------- section heads ----------
+// headings speak in the greeting's serif; each section ends on a red full stop
+$serif: 'Gloock', Georgia, serif;
+
+.section_head {
+  margin: 0;
+  padding-top: 5 * $u;
+  font-family: $serif;
+  font-weight: 400;
+  font-size: unquote('clamp(2.5rem, 1.5rem + 3vw, 4rem)');
+  line-height: 1.05;
+}
+
+.section_head_dot {
+  color: var(--red);
 }
 
 @import 'hero.scss';
 @import 'portfolio.scss';
 @import 'photos.scss';
-@import 'contact.scss';
-@import 'themeswitch.scss';
-@import 'menu.scss';
 
-// Impressum and other plain text pages
-.legal {
-  padding-bottom: 5rem;
+// ---------- footer: the green structure block closes the page ----------
+.site_footer {
+  margin-top: 5 * $u;
+  background: var(--band);
+  color: var(--on-band);
+  .wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2 * $u;
+    padding-top: 3 * $u;
+    padding-bottom: 2 * $u;
+  }
+  :focus-visible {
+    outline-color: var(--on-band);
+  }
 }
 
-.legal_body {
-  padding: 1.5rem 2rem 0;
-  max-width: 65ch;
+.footer_close {
+  margin: 0;
+  font-size: unquote('clamp(2.5rem, 1.5rem + 4vw, 5rem)');
+  font-family: $serif;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1;
+}
+
+// the closing full stop, set as a stamped disc: red with the stamp's paper rule
+.footer_dot {
+  display: inline-block;
+  width: 0.24em;
+  height: 0.24em;
+  margin-left: 0.06em;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: inset 0 0 0 0.025em var(--red), inset 0 0 0 0.045em var(--on-red);
+}
+
+.footer_meta {
+  margin: $u 0 0;
+  font-size: 0.95rem;
+}
+
+.footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px $u;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   a {
-    color: inherit;
+    display: inline-block;
+    padding: 10px 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
   }
 }
 
-@media (max-width: 710px) {
-  .legal_body {
-    padding: 1.5rem 0 0;
+@media (max-width: $narrow) {
+  .site_footer .wrapper {
+    grid-template-columns: 1fr;
   }
+}
+
+// ---------- impressum and plain pages ----------
+.legal_body {
+  max-width: 65ch;
+  padding-bottom: 2 * $u;
+  p {
+    margin: $u 0 0;
+  }
+}
+
+.page_title {
+  margin: 0;
+  padding-top: 3 * $u;
+  font-family: $serif;
+  font-weight: 400;
+  font-size: unquote('clamp(2.5rem, 1.5rem + 3vw, 4rem)');
+  line-height: 1.05;
+}
+
+.page_lead {
+  margin: 12px 0 0;
+  max-width: 40ch;
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+}
+
+// one settling moment on load: forms arrive a unit off and come to rest
+@keyframes settle-x {
+  from {
+    transform: translateX(-$u);
+  }
+}
+@keyframes settle-y {
+  from {
+    transform: translateY($u);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.icon_arrow {
+  display: block;
+}
+.photo_strip_more .icon_arrow {
+  display: inline-block;
+  vertical-align: -2px;
 }

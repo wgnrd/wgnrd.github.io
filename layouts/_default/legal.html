@@ -5,10 +5,10 @@
     <title>{{ .Title }} – {{ .Site.Title }}</title>
   </head>
   <body>
-    <main id="main-content" class="main-content">
-      {{ partial "site-header.html" . }}
-      <article class="legal wrapper">
-        <h1 class="section_header">{{ .Title }}</h1>
+    {{ partial "site-header.html" . }}
+    <main id="main-content" class="wrapper">
+      <article>
+        <h1 class="page_title">{{ .Title }}<span class="section_head_dot" aria-hidden="true">.</span></h1>
         <div class="legal_body">{{ .Content }}</div>
       </article>
     </main>

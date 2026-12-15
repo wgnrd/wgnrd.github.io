@@ -1,0 +1,61 @@
+// Vorkurs worktable: loess-linen ground, warm ink, three rationed forms.
+// red circle = active / primary, green square = structure, apricot triangle = notice.
+@mixin theme-light {
+  --ground: #ebe3d2;
+  --ground-deep: #e1d6bf;
+  --ink: #1f1c18;
+  --ink-soft: #5a5145;
+  --line: rgba(31, 28, 24, 0.5);
+  --dot: rgba(31, 28, 24, 0.17);
+  --dot-on-green: rgba(244, 237, 225, 0.12);
+  --dot-on-red: rgba(244, 237, 225, 0.14);
+  // the band and footer: Veltliner by day
+  --band: #48683a;
+  --on-band: #f4ede1;
+  --dot-on-band: rgba(244, 237, 225, 0.12);
+  --red: #9b2f28;
+  --green: #48683a;
+  --apricot: #d4893c;
+  --on-red: #f4ede1;
+  --on-green: #f4ede1;
+}
+
+// the vineyard at night: dark olive ground, chalk-beige ink, the same forms brightened
+@mixin theme-dark {
+  --ground: #1f2418;
+  --ground-deep: #283020;
+  --ink: #ece4d3;
+  --ink-soft: #b5ab99;
+  --line: rgba(236, 228, 211, 0.45);
+  --dot: rgba(236, 228, 211, 0.13);
+  --dot-on-green: rgba(31, 36, 24, 0.12);
+  --dot-on-red: rgba(31, 36, 24, 0.14);
+  // ...and the same vineyard at night: a deep green slab, never a light one
+  --band: #2c3b24;
+  --on-band: #ece4d3;
+  --dot-on-band: rgba(236, 228, 211, 0.1);
+  --red: #d0604c;
+  --green: #8aa870;
+  --apricot: #e5a05a;
+  --on-red: #1f2418;
+  --on-green: #1f2418;
+}
+
+:root,
+html[data-theme='light'] {
+  @include theme-light;
+}
+html[data-theme='dark'] {
+  @include theme-dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include theme-dark;
+  }
+}
+
+// one unit: the dot-grid pitch. Layout snaps to whole units.
+$u: 24px;
+$ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+$wide: 900px;
+$narrow: 640px;

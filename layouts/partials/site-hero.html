@@ -1,36 +1,30 @@
-<header class="hero">
-  {{ partial "site-header.html" .}}
-  <div class="hero_inner">
-    <div class="hero_illustration">
-      <svg
-        aria-hidden="true"
-        width="289"
-        height="225"
-        viewBox="0 0 289 225"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M21.2154 31.7776C11.7155 159.278 60.7151 202.778 70.7151 176.277C80.7151 149.777 81.715 105.403 94.215 104.778C106.122 104.182 109.409 141.92 109.694 145.505C109.71 145.705 109.722 145.847 109.745 146.047C110.164 149.773 115.201 190.919 133.109 187.695C133.695 187.589 134.266 187.408 134.806 187.157C139.151 185.138 160.269 173.22 179 125.5C192.984 89.873 216 42.9996 187.5 25.9999C159 9.00013 125 31.7776 130 58.4999C135 85.2222 220.5 99.7229 251 82"
-          stroke-width="40"
-          stroke-linecap="round"
-          stroke-linejoin="bevel"
-          class="hero_logo"
-        />
+{{/* the green band: Wachau terraces drawn by hand under the greeting */}}
+<section class="band grid_on" aria-labelledby="hero_heading">
+  {{ partial "rough-filters.html" }}
+  <svg class="terraces" aria-hidden="true" viewBox="0 0 1440 528" preserveAspectRatio="xMidYMax slice">
+    {{/* the hillside drawn once, stretched up the band so the terraces climb behind the text */}}
+    <g transform="scale(1 1.5714)">
+    <path class="terrace" pathLength="1" d="M-20 318 C 180 312, 380 324, 600 314 S 960 290, 1120 250 S 1360 150, 1460 118" />
+    <path class="vines" d="M-20 296 C 190 290, 390 300, 610 290 S 950 266, 1110 226 S 1350 128, 1460 96" />
+    <path class="terrace" pathLength="1" d="M-20 270 C 170 266, 400 276, 620 264 S 940 240, 1100 200 S 1340 104, 1460 72" />
+    <path class="vines" d="M-20 246 C 200 240, 410 250, 630 238 S 930 214, 1090 174 S 1330 80, 1460 50" />
+    <path class="terrace" pathLength="1" d="M-20 220 C 160 216, 420 226, 640 212 S 920 188, 1080 148 S 1320 58, 1460 30" />
+    <path class="terrace" pathLength="1" d="M-20 170 C 210 164, 430 174, 660 160 S 900 136, 1060 98 S 1300 14, 1460 -8" />
+    </g>
+  </svg>
+  <div class="band_inner wrapper">
+    <div class="hero_text">
+      <h1 class="hero_heading" id="hero_heading"><span class="stamp hero_greet">{{ i18n "heroGreeting" }}</span> {{ i18n "heroLine" }}</h1>
+      <p class="hero_place">{{ i18n "heroPlace" }}</p>
+      <ul class="hero_links">
+        <li><a href="https://github.com/wgnrd" class="text_link">{{ i18n "githubLabel" }}</a></li>
+        <li><a href="mailto:hallo@wagnerdominik.at" class="text_link">hallo@wagnerdominik.at</a></li>
+      </ul>
+    </div>
+    <div class="hero_sign">
+      <svg class="hero_w rough" aria-hidden="true" viewBox="0 0 289 225">
+        <path pathLength="1" d="M21.2154 31.7776C11.7155 159.278 60.7151 202.778 70.7151 176.277C80.7151 149.777 81.715 105.403 94.215 104.778C106.122 104.182 109.409 141.92 109.694 145.505C110.164 149.773 115.201 190.919 133.109 187.695C139.151 185.138 160.269 173.22 179 125.5C192.984 89.873 216 42.9996 187.5 25.9999C159 9.00013 125 31.7776 130 58.4999C135 85.2222 220.5 99.7229 251 82" />
       </svg>
     </div>
-    <div class="hero_content">
-      <span class="greeting"><span aria-hidden="true">&#128075;</span><br />{{ i18n "greeting" }}</span>
-      <h1 class="hero_heading">
-        {{ i18n "heroBefore" }}
-        <span class="glitchy" data="{{ i18n "heroWord" }}">{{ i18n "heroWord" }}</span>
-        {{ i18n "heroAfter" }}
-      </h1>
-      <div class="hero_links">
-        <a href="#portfolio" class="hero_button hero_button_primary">{{ i18n "seeWork" }} <span aria-hidden="true">&darr;</span></a>
-        <a href="https://github.com/wgnrd" class="hero_button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> {{ i18n "githubLabel" }}</a>
-        <a href="mailto:hallo@wagnerdominik.at" class="hero_button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> hallo@wagnerdominik.at</a>
-      </div>
-    </div>
   </div>
-</header>
+</section>

@@ -1,21 +1,20 @@
 {{ $p := .p }}
+{{ $lead := .lead }}
 {{ $title := index $p (printf "title_%s" site.Language.Lang) | default $p.title }}
 {{ $text := index $p (printf "text_%s" site.Language.Lang) | default $p.text }}
-{{ $image := (resources.Get (printf "images/%s.png" $p.imageName)).Fill (printf "%s Top" .size) }}
-<article class="{{ .class }}">
-  <img
-    src="{{ $image.RelPermalink }}"
-    alt="{{ i18n "screenshotOf" (dict "Title" $title) }}"
-    class="card_image"
-    width="{{ $image.Width }}"
-    height="{{ $image.Height }}"
-  />
-  <div class="card_body">
-    <h3 class="card_title">{{ $title }} <span class="card_year">{{ $p.year }}</span></h3>
-    <div class="card_text">{{ $text }}</div>
-    <div class="card_actions">
-      <a href="{{ $p.demoUrl }}" class="card_button prime" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}</a>
-      <a href="{{ $p.codeUrl }}" class="card_button" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
+{{ $src := resources.Get (printf "images/%s.png" $p.imageName) }}
+{{/* the lead shows the whole screenshot; the others a 4:3 crop from the top */}}
+{{ $image := cond $lead ($src.Resize "1200x webp q82") ($src.Fill "800x600 Top webp q80") }}
+<article class="project{{ if $lead }} project_lead{{ end }}">
+  <figure class="project_figure">
+    <img src="{{ $image.RelPermalink }}" alt="{{ i18n "screenshotOf" (dict "Title" $title) }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" />
+  </figure>
+  <div class="project_body">
+    <h3 class="project_title">{{ $title }} <span class="year">{{ $p.year }}</span></h3>
+    <p class="project_text">{{ $text }}</p>
+    <div class="actions">
+      <a href="{{ $p.demoUrl }}" class="{{ if $lead }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}{{ if $lead }} <span class="btn_mark" aria-hidden="true">{{ partial "icon-arrow.html" }}</span>{{ end }}</a>
+      <a href="{{ $p.codeUrl }}" class="text_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
     </div>
   </div>
 </article>

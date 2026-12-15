@@ -1,251 +1,154 @@
-@import 'def_color.scss';
-
-.portfolio {
-  background-color: var(--color-portfolio-background);
-}
-
-.card {
-  flex: 1 1 300px;
-  border: 2px solid var(--color-card-border);
-  border-radius: 15px;
-  margin: 2em;
-  max-width: 500px;
-  min-width: 200px;
-  background-color: var(--color-card-background);
-}
-
-// featured project spans the full row, the next two share it below
-.portfolio_lead {
+// ---------- projects: one lead, then a staggered pair ----------
+.project_grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-  padding: 2rem 2rem 0;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: $u;
+  row-gap: 4 * $u;
+  margin-top: 2 * $u;
 }
 
-.portfolio .card {
-  margin: 0;
-  max-width: none;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.portfolio .card .card_image {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 0;
-}
-
-.portfolio .card_featured {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  .card_image {
-    width: 58%;
-    flex-shrink: 0;
-  }
-  .card_body {
-    padding: 1.5rem 2rem 2rem;
-    justify-content: center;
-  }
-  .card_title {
-    font-size: 2.25rem;
-    margin: 0 0 0.75rem;
-  }
-  .card_text {
-    flex: 0;
-    font-size: 1.1rem;
-    max-width: 45ch;
-    margin-bottom: 1.5rem;
-  }
-}
-
-.portfolio .card_body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.portfolio .card_title {
-  font-size: 1.9rem;
-  line-height: 1.1;
-  margin: 1.25rem 0 0.75rem;
-}
-
-.portfolio .card_text {
-  flex: 1;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  max-width: 44ch;
-}
-
-@media (max-width: 900px) {
-  .portfolio_lead {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    padding: 1.5rem 0 0;
-  }
-  .portfolio .card_featured {
-    flex-direction: column;
-    .card_image {
-      width: 100%;
-    }
-    .card_body {
-      padding: 0 1rem 1rem;
-    }
-    .card_title {
-      font-size: 1.75rem;
-      margin: 1.25rem 0 0.5rem;
-    }
-  }
-}
-
-// older projects: compact list, no card chrome
-.portfolio_earlier_header {
-  font-size: 1.5rem;
-  margin: 0;
-  padding: 3.5rem 2rem 0;
-}
-
-.portfolio_earlier {
+.project {
+  grid-column: span 6;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
+  align-content: start;
+}
+
+// the second piece sits a few units lower: a staggered pair, not a row of equal cards
+.project:nth-child(3) {
+  margin-top: 4 * $u;
+}
+
+// the screenshot laid on a mat of deeper linen, a unit of margin all round
+.project_figure {
+  position: relative;
   margin: 0;
-  padding: 1rem 2rem 4rem;
-}
-
-.earlier_item {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-}
-
-.earlier_image {
-  flex-shrink: 0;
-  border-radius: 10px;
-  border: 2px solid var(--color-card-border);
-}
-
-.earlier_title {
-  margin: 0 0 0.25rem;
-  font-size: 1.1rem;
-}
-
-.earlier_text {
-  margin: 0 0 0.25rem;
-  font-weight: 400;
-  font-size: 0.95rem;
-}
-
-.earlier_link {
-  display: inline-block;
-  padding: 0.55rem 0.9rem;
-  margin: 0.35rem 0.4rem 0 0;
-  border: 2px solid var(--color-card-button);
-  border-radius: 999px;
-  color: var(--color-card-button);
-  font-weight: 400;
-  font-size: 0.9rem;
-  text-decoration: none;
-  &:hover {
-    background-color: var(--color-card-button);
-    color: var(--color-card-background);
-  }
-  &:focus-visible {
-    outline: 3px solid var(--color-card-button);
-    outline-offset: 2px;
+  padding: $u;
+  background: var(--ground-deep);
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }
 
-@media (max-width: 900px) {
-  .portfolio_earlier_header {
-    padding: 3rem 0 0;
-  }
-  .portfolio_earlier {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 1rem 0 3rem;
-  }
-}
 
-.card_actions {
+.project_title {
   display: flex;
   flex-wrap: wrap;
-}
-
-.card_image {
-  height: auto;
-  width: 100%;
-  border-radius: 12px 12px 0 0;
-}
-
-.card_body {
-  padding: 0 1rem 1rem;
-}
-
-.card_text {
-  margin-bottom: 1em;
+  align-items: baseline;
+  gap: 0 12px;
+  margin: $u 0 0;
+  font-family: $serif;
   font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
 }
 
-.card_button {
-  color: var(--color-card-button);
-  border: 2px solid var(--color-card-button);
-  display: inline-block;
-  padding: 0.55rem 1.1rem;
-  margin: 0 0.5rem 0.5rem 0;
-  border-radius: 999px;
-  text-decoration: none;
+.project_text {
+  margin: 8px 0 0;
+  max-width: 42ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+// the lead spans the width: a big screenshot, the name set like a heading beside it
+.project_lead {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: $u;
+  align-items: end;
+  .project_figure {
+    grid-column: 1 / span 8;
+  }
+  .project_body {
+    grid-column: 9 / span 4;
+    padding-bottom: $u;
+  }
+  .project_title {
+    margin: 0;
+    font-size: unquote('clamp(2.75rem, 1.5rem + 3.2vw, 4.5rem)');
+    line-height: 1;
+  }
+  .project_text {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: $wide) {
+  .project,
+  .project_lead .project_figure,
+  .project_lead .project_body {
+    grid-column: 1 / -1;
+  }
+  .project:nth-child(3) {
+    margin-top: 0;
+  }
+  .project_lead {
+    row-gap: $u;
+  }
+  .project_lead .project_body {
+    padding-bottom: 0;
+  }
+}
+
+// ---------- early experiments: a ruled list, like a course register ----------
+.register_head {
+  margin: 3 * $u 0 0;
+  font-family: $serif;
   font-weight: 400;
-  &:hover {
-    background-color: var(--color-card-button);
-    color: var(--color-card-background);
-  }
-  &:focus-visible {
-    outline: 3px solid var(--color-card-button);
-    outline-offset: 2px;
-  }
-  &.prime {
-    background-color: var(--color-card-button);
-    color: var(--color-card-background);
-    &:hover {
-      background-color: transparent;
-      color: var(--color-card-button);
-    }
+  font-size: 2rem;
+}
+
+.register {
+  margin: $u 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.register_item {
+  display: grid;
+  grid-template-columns: 4 * $u 1fr auto;
+  gap: $u;
+  align-items: baseline;
+  padding: $u 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.register_title {
+  margin: 0;
+  font-family: $serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.register_text {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.register_actions {
+  display: flex;
+  gap: $u;
+  white-space: nowrap;
+  .text_link {
+    min-height: 44px;
   }
 }
 
-.card_title {
-  font-size: 1.5em;
-  margin-top: 0;
-}
-
-// the hero's glitch colour carries down as the project accent
-.card_year {
-  margin: 1.1rem 0 0.2rem;
-  color: var(--color-glitch-word);
-  font-weight: 900;
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
-}
-
-// year rides after the title as a small sans label
-.card_title .card_year,
-.earlier_title .card_year {
-  display: inline;
-  margin: 0 0 0 0.4rem;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-}
-.card_title .card_year {
-  vertical-align: 0.6em;
-}
-
-.portfolio .card {
-  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  &:hover {
-    border-color: var(--color-glitch-word);
+@media (max-width: $wide) {
+  .register_item {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
   }
+  .register_actions {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}
+
+// the work follows the band closely
+.projects .section_head {
+  padding-top: 3 * $u;
 }

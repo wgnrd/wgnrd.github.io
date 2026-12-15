@@ -1,20 +1,21 @@
 {{ $js := resources.Get "js/themeswitch.js" | minify | fingerprint }}
 {{ $page := . }}
-<nav class="menu_wrapper" aria-label="{{ i18n "mainNav" }}">
-  {{ range site.Data.menu }}
-  {{ $url := .url | relLangURL }}
-  <a href="{{ $url }}" class="menu_item"{{ if eq $page.RelPermalink $url }} aria-current="page"{{ end }}>{{ i18n .key }}</a>
-  {{ end }}
-  {{ range $page.Translations }}
-  <a href="{{ .RelPermalink }}" class="menu_item menu_lang" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ .Language.Lang | upper }}</a>
-  {{ end }}
-  <div class="switch_wrapper">
-    <p class="switch_label_light" aria-hidden="true">{{ i18n "light" }}</p>
-    <label class="switch">
-      <input type="checkbox" name="theme_switch" aria-label="{{ i18n "darkTheme" }}" />
-      <span class="slider"></span>
-    </label>
-    <p class="switch_label_dark" aria-hidden="true">{{ i18n "dark" }}</p>
-  </div>
-</nav>
+<a class="skip_link" href="#main-content">{{ i18n "skipToContent" }}</a>
+<header class="site_header wrapper">
+  <a href="{{ "/" | relLangURL }}" class="wordmark lc"{{ if $page.IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
+  <nav class="nav" aria-label="{{ i18n "mainNav" }}">
+    {{ range site.Data.menu }}
+    {{ $url := .url | relLangURL }}
+    <a href="{{ $url }}" class="nav_item lc"{{ if eq $page.RelPermalink $url }} aria-current="page"{{ end }}>{{ i18n .key }}</a>
+    {{ end }}
+    {{ range $page.Translations }}
+    <a href="{{ .RelPermalink }}" class="nav_item lc" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ .Language.Lang }}</a>
+    {{ end }}
+  </nav>
+  <label class="theme_switch">
+    <input type="checkbox" name="theme_switch" aria-label="{{ i18n "darkTheme" }}" />
+    <span class="theme_track" aria-hidden="true"><span class="theme_knob"></span></span>
+  </label>
+</header>
 <script defer src="{{ $js.Permalink }}"></script>
+{{ with resources.Get "js/gridalign.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}

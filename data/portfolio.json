@@ -23,7 +23,7 @@
   },
   "02mg": {
     "title": "Maze generator",
-    "text": "Generates solvable mazes in any size, even in 3D, using a recursive backtracking algorithm.",
+    "text": "Generates solvable mazes in any size, even in 3D.",
     "demoUrl": "https://wagnerdominik.at/mazeGen/",
     "codeUrl": "https://github.com/wgnrd/mazeGen",
     "imageName": "MazeGen",
@@ -35,24 +35,24 @@
   },
   "03co": {
     "title": "Colorgame",
-    "text": "A small weekend game in JavaScript: guess the right colour from its colour code.",
+    "text": "A small weekend game: guess the right colour from its colour code.",
     "demoUrl": "https://wagnerdominik.at/colorgame/",
     "codeUrl": "https://github.com/wgnrd/colorgame",
     "imageName": "Colorgame",
     "imageHeight": "400",
     "imageWidth": "392",
-    "text_de": "Ein kleines Wochenend-Spiel in JavaScript: Errate anhand des Farbcodes die richtige Farbe.",
+    "text_de": "Ein kleines Wochenend-Spiel: Errate anhand des Farbcodes die richtige Farbe.",
     "year": 2018
   },
   "04ev": {
     "title": "Evolution",
-    "text": "An evolution simulator in p5.js: triangles hunt for food, and the strongest pass slightly changed traits like speed and agility on to their offspring.",
+    "text": "An evolution simulator: triangles hunt for food, and the strongest pass slightly changed traits like speed and agility on to their offspring.",
     "demoUrl": "https://wagnerdominik.at/evolution/",
     "codeUrl": "https://github.com/wgnrd/evolution",
     "imageName": "Evolution",
     "imageHeight": "400",
     "imageWidth": "320",
-    "text_de": "Ein Evolutionssimulator in p5.js: Dreiecke jagen nach Futter, und die stärksten geben leicht veränderte Eigenschaften wie Tempo und Wendigkeit an ihren Nachwuchs weiter.",
+    "text_de": "Ein Evolutionssimulator: Dreiecke jagen nach Futter, und die stärksten geben leicht veränderte Eigenschaften wie Tempo und Wendigkeit an ihren Nachwuchs weiter.",
     "demoChromeOnly": true,
     "year": 2017
   }
