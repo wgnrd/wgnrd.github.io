@@ -12,15 +12,7 @@ colors:
   veltliner-green: "#48683a"
   wachau-apricot: "#d4893c"
   paper-on-form: "#f4ede1"
-  night-olive: "#1f2418"
-  night-olive-deep: "#283020"
   chalk: "#ece4d3"
-  chalk-soft: "#b5ab99"
-  night-construction-line: "rgba(236, 228, 211, 0.45)"
-  night-grid-dot: "rgba(236, 228, 211, 0.13)"
-  zweigelt-night: "#d0604c"
-  veltliner-night: "#8aa870"
-  apricot-night: "#e5a05a"
   dialog-wash: "rgba(24, 22, 18, 0.94)"
 typography:
   display:
@@ -116,18 +108,6 @@ components:
   text-link:
     textColor: "{colors.warm-ink}"
     height: "48px"
-  theme-switch-track:
-    rounded: "{rounded.none}"
-    width: "48px"
-    height: "24px"
-  theme-switch-knob-light:
-    backgroundColor: "{colors.zweigelt-red}"
-    rounded: "{rounded.full}"
-    size: "14px"
-  theme-switch-knob-dark:
-    backgroundColor: "{colors.veltliner-night}"
-    rounded: "{rounded.none}"
-    size: "14px"
   footer:
     backgroundColor: "{colors.veltliner-green}"
     textColor: "{colors.paper-on-form}"
@@ -146,7 +126,7 @@ components:
 
 The site is a Bauhaus foundation-course worktable laid on loess-coloured linen. A dotted notebook grid (one dot every 24px) runs under everything, and each project sits on it as a solved exercise in point, line and plane: a cut-paper form, a hairline construction line, and a flat plane holding the screenshot. Everything is at rest. Motion only lets a form settle the last unit into place.
 
-The density is low and the space is deliberate. Each section leaves one field empty on purpose. Every composition snaps to whole grid units, so details line up because the grid makes them, not because someone nudged them. The palette is earthy and pinned: a Zweigelt red, a Veltliner green and a Wachau apricot on warm linen, with warm near-black ink. The dark theme is the same vineyard at night: dark olive ground, chalk ink, and the same three forms, brightened.
+The density is low and the space is deliberate. Each section leaves one field empty on purpose. Every composition snaps to whole grid units, so details line up because the grid makes them, not because someone nudged them. The palette is earthy and pinned: a Zweigelt red, a Veltliner green and a Wachau apricot on warm linen, with warm near-black ink. There is one theme, light; there is no dark mode.
 
 It refuses the category default of a hero headline over a grid of equal screenshot cards, and it refuses the mint/neon look this world replaced.
 
@@ -162,22 +142,22 @@ It refuses the category default of a hero headline over a grid of equal screensh
 An earthy, pinned palette of three form colours on warm linen, each colour holding one job.
 
 ### Primary
-- **Zweigelt Red** (light `zweigelt-red`, dark `zweigelt-night`): the active and primary role. It fills the primary button, the hero circle, the red disc behind project screenshots, the sheet circle behind the photos, the current-page nav underline, the theme knob in light mode, the year labels, and text selection.
+- **Zweigelt Red** (`zweigelt-red`): the active and primary role. It fills the primary button, the hero circle, the red disc behind project screenshots, the sheet circle behind the photos, the current-page nav underline, the year labels, and text selection.
 
 ### Secondary
-- **Veltliner Green** (light `veltliner-green`, dark `veltliner-night`): structure. It is the plane a screenshot is set into, the footer block that closes every page, and the theme knob in dark mode.
+- **Veltliner Green** (`veltliner-green`): structure. It is the plane a screenshot is set into, and the footer block that closes every page.
 
 ### Tertiary
-- **Wachau Apricot** (light `wachau-apricot`, dark `apricot-night`): notice only. It appears as the triangle in the wordmark's three-form signature and as the large triangle on the 404 page.
+- **Wachau Apricot** (`wachau-apricot`): notice only. It appears as the triangle in the wordmark's three-form signature and as the large triangle on the 404 page.
 
 ### Neutral
-- **Loess Linen** (`loess-linen`, dark `night-olive`): the page ground under the dot grid.
-- **Loess Linen Deep** (`loess-linen-deep`, dark `night-olive-deep`): the one deeper ground tone, held in reserve for a recessed field.
-- **Warm Ink** (`warm-ink`, dark `chalk`): headings, body, hollow section markers, construction lines that are drawn solid, and the focus ring.
-- **Warm Ink Soft** (`warm-ink-soft`, dark `chalk-soft`): secondary text such as place lines, project descriptions, dates and inactive theme labels.
-- **Construction Line** (`construction-line`, dark `night-construction-line`): dashed outlines and register row rules.
-- **Grid Dot** (`grid-dot`, dark `night-grid-dot`): the notebook dots only.
-- **Paper on Form** (`paper-on-form`): text and marks placed on red or green in light mode. In dark mode, text on a form uses the night olive ground instead.
+- **Loess Linen** (`loess-linen`): the page ground under the dot grid.
+- **Loess Linen Deep** (`loess-linen-deep`): the one deeper ground tone, held in reserve for a recessed field.
+- **Warm Ink** (`warm-ink`): headings, body, hollow section markers, construction lines that are drawn solid, and the focus ring.
+- **Warm Ink Soft** (`warm-ink-soft`): secondary text such as place lines, project descriptions, dates.
+- **Construction Line** (`construction-line`): dashed outlines and register row rules.
+- **Grid Dot** (`grid-dot`): the notebook dots only.
+- **Paper on Form** (`paper-on-form`): text and marks placed on red or green.
 
 ### Named Rules
 **The Rationed Forms Rule.** Red means active or primary, green means structure, apricot means notice. A colour never appears outside its role, and a form never changes colour to decorate.
@@ -202,7 +182,7 @@ An earthy, pinned palette of three form colours on warm linen, each colour holdi
 ### Named Rules
 **The Kleinschreibung Rule.** Headings, nav items, the wordmark, button and link labels are set lowercase. Body copy, photo titles and proper content keep their normal case.
 
-**The One Family Rule.** Jost is the only face. Hierarchy comes from size and weight (400/500, with 600 only for the active theme label), never from a second family.
+**The One Family Rule.** Jost is the only face. Hierarchy comes from size and weight (400/500), never from a second family.
 
 ## Layout
 
@@ -224,7 +204,7 @@ The system is flat. Depth comes from overlap and offset: a form laid over a plan
 
 ## Shapes
 
-There are two corner states: square (0) and full circle (50%). The three forms are a filled circle, a filled square, and a CSS triangle (0.87em tall on a 1em base). Hollow versions (a 2px ink ring and a 2px ink box) serve as section markers. Lines are hairlines: 1.5px solid ink for construction lines that cross a form, 1.5px dashed for outlines that show where a form will rest, 1px for rules between rows, and 2px for the register's top rule and for frames such as the theme track and dialog close.
+There are two corner states: square (0) and full circle (50%). The three forms are a filled circle, a filled square, and a CSS triangle (0.87em tall on a 1em base). Hollow versions (a 2px ink ring and a 2px ink box) serve as section markers. Lines are hairlines: 1.5px solid ink for construction lines that cross a form, 1.5px dashed for outlines that show where a form will rest, 1px for rules between rows, and 2px for the register's top rule and for frames such as the language switch and dialog close.
 
 ## Components
 
@@ -244,10 +224,7 @@ Tactile and decisive: a red block with a paper disc that carries the arrow.
 - **Style:** lowercase, 500 weight, 1 unit apart, with 10px vertical padding for touch.
 - **Hover:** 1px underline at an 8px offset. **Current page:** 2px red underline.
 - **Wordmark:** the three forms at 14px (circle, square, triangle, 5px apart) before the lowercase name.
-- **Mobile:** the wordmark takes a full row, the nav gap tightens to 18px, and the theme switch drops its labels and moves to the right.
-
-### Theme Switch
-A 2×1-unit hollow ink track (2px border). In light mode the knob is a red circle on the left. In dark mode it slides one unit to the right and becomes a green square: position, radius and colour animate together (0.5s, settle easing). The active label goes to full ink at 600 weight, so state never rests on colour alone.
+- **Mobile:** the wordmark takes a full row, the nav gap tightens to 18px.
 
 ### Exercise Frames (signature)
 Each project figure is a square figure built from point, line and plane.
@@ -279,7 +256,7 @@ There is one settling moment on load. The hero circle arrives one unit off on th
 - **Do** set headings, nav, buttons and link labels lowercase, and keep body copy in normal case.
 - **Do** pair every colour-coded state with a second cue: weight, underline thickness, or form shape.
 - **Do** use the 4px slide or one-unit settle for hover feedback, with the settle easing.
-- **Do** keep the dot grid as the page ground in both themes.
+- **Do** keep the dot grid as the page ground.
 
 ### Don't:
 - **Don't** use shadows of any kind, including hard offset shadows. Depth is overlap and offset only.
@@ -297,29 +274,28 @@ There is one settling moment on load. The hero circle arrives one unit off on th
 
 - **Band:** the homepage opens with a full-bleed Veltliner-green band under the header. The greeting is set in **Gloock** (self-hosted, sentence case; the only serif and the only exception to Kleinschreibung) in paper-on-form, with the place line and links below it.
 - **Pen lines:** the Wachau terrace contours (solid lines plus dotted vine rows) step down across the bottom of the band, and the hand-drawn W sits top right. Both are drawn in paper colour through an SVG turbulence/displacement filter (`layouts/partials/rough-filters.html`). The terraces have no draw-on. The terraces "boil" too, like the W. The W (11px stroke) draws on in 1.4s, then "boils" by cycling three noise seeds every 0.5s. Under reduced motion it keeps a single rough frame.
-- **Red on the band:** the greeting word "Servus," is a rubber stamp: a Zweigelt-red block tilted -4deg, synthetic italic Gloock in paper colour, an inset paper rule like a stamp frame, a fine-grain rough edge (`#rough-stamp`), and no animation. The inset rule is the one sanctioned box-shadow use, and it draws a line, not depth. It is the only red in the first viewport apart from the theme knob and wordmark.
+- **Red on the band:** the greeting word "Servus," is a rubber stamp: a Zweigelt-red block tilted -4deg, synthetic italic Gloock in paper colour, an inset paper rule like a stamp frame, a fine-grain rough edge (`#rough-stamp`), and no animation. The inset rule is the one sanctioned box-shadow use, and it draws a line, not depth. It is the only red in the first viewport apart from the wordmark.
 - **Projects:** they get less space and carry no forms. The first three sit in a 3-column grid as a 3:2 screenshot with a 1.5px ink border, a title, a year, the text, and text links. The rest stay in the ruled register, now without row markers.
-- **Band grid:** the 24px dot grid continues across the band in `--dot-on-green` (paper at 12% in light mode, night olive at 12% in dark mode). Its columns line up with the page grid.
+- **Band grid:** the 24px dot grid continues across the band in `--dot-on-green` (paper at 12%). Its columns line up with the page grid.
 - **Footer:** a plain green block. The terraces moved to the band.
 - Hero circle, square frame, circle frame, exercise points and the register's construction line are retired. The 404 page keeps its circle and triangle.
-- **Header (live session, 2026-12-15):** stripped to the name, the nav words and one switch. The wordmark forms and the light/dark words are gone; the switch shows state by the knob's shape (circle for light, square for dark) and the checkbox's label. Nav gap is 1.5 units, and items align on their baseline.
+- **Header (live session, 2026-12-15):** stripped to the name, the nav words and the language switch. The wordmark forms are gone. The theme switch was removed on 2026-12-15 along with the dark theme. Nav gap is 1.5 units, and items align on their baseline.
 - **Headings in Gloock (live session, 2026-12-15):** every heading on the site is now set in Gloock 400 in sentence case: section heads, page titles, "early experiments", project and register titles, and the footer close. This replaces Jost lowercase for headings, so Kleinschreibung now covers only the nav and links. Section heads and page titles end on a red full stop (`.section_head_dot`) instead of the hollow box or ring marker. Years stay in Jost.
 - **Footer close:** "Servus" ends on a stamped red disc (`.footer_dot`, 0.24em, with an inset paper rule like the greeting stamp). A plain red full stop would be too faint on the green.
 - **Grid on forms:** the dot grid continues across the photo discs in `--dot-on-red`. `assets/js/gridalign.js` snaps every `.grid_on` surface (band, discs) to the page grid, so the dots line up exactly with the linen behind.
 
 ## Revision 2026-12-15 (after critique)
 
-- **Band and footer tokens:** `--band` / `--on-band` / `--dot-on-band`. By day they are Veltliner #48683a with paper text. At night the band is a deep green slab, #2c3b24, with chalk text, never the light sage. `veltliner-night` stays for small accents such as the theme knob.
+- **Band and footer tokens:** `--band` / `--on-band` / `--dot-on-band`. They are Veltliner #48683a with paper text.
 - **Band motion:** only the W boils. The terraces hold one still rough frame (`filter: url(#rough-0)`). The band is shorter: 3 units of top padding, 7 units of bottom padding, and an 11-unit terrace field.
 - **Projects:** one lead and a staggered pair.
   - The lead, the first project, spans the width: an uncropped screenshot across 8 columns, the name at display size beside it, and a red "try it" button.
   - The next two sit side by side with the second set 4 units lower, and use text links.
   - Screenshots rest on a mat of `ground-deep` with a unit of padding; there is no ink border.
   - Each project's year sits beside its title in red Jost. The stamp is used exactly once on the site: "Servus," in the band.
-- **Theme switch:** a 44px tap area around the 24px track.
 - **Terraces climb, text gets a haze:** the hillside group is stretched to a 22-unit field (16 on mobile) with non-scaling strokes, so the contours rise behind the text. A `backdrop-filter: blur(10px)` layer behind `.band .hero_text`, feathered by a radial mask, turns the lines into a soft haze where the words sit.
 - **Project cards have no hover motion.** The screenshots stay put.
 - **Haze edges:** the blur layer reaches 16 units past the text on the left and feathers with intersecting linear masks, so it fades in as slowly on the left as it fades out on the right.
-- **Phone header:** one row, with the name and the nav words at 1rem. The theme switch is hidden below 640px, where the theme follows the system setting.
+- **Phone header:** one row, with the name and the nav words at 1rem.
 - **W on a phone:** it signs off under the links, 7 units wide, set right over the terraces like a signature.
 - **W haze on a phone:** the W sits in `.hero_sign`, which on a phone carries its own 10px backdrop blur, feathered round by a radial mask, so the terrace lines soften behind the signature too.

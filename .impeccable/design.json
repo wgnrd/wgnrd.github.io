@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T08:36:02+00:00",
+  "generatedAt": "2026-12-15T13:33:25+00:00",
   "title": "Design System: Wagner Dominik",
   "extensions": {
     "colorMeta": {
@@ -124,37 +124,9 @@
           "#f3f1ec"
         ]
       },
-      "night-olive": {
-        "role": "neutral",
-        "displayName": "Night Olive (dark ground)",
-        "tonalRamp": [
-          "#272b22",
-          "#414937",
-          "#5c684b",
-          "#76885d",
-          "#97a781",
-          "#b4bea7",
-          "#d2d7cb",
-          "#f0f1ee"
-        ]
-      },
-      "night-olive-deep": {
-        "role": "neutral",
-        "displayName": "Night Olive Deep",
-        "tonalRamp": [
-          "#262b22",
-          "#404937",
-          "#59684b",
-          "#73885d",
-          "#94a781",
-          "#b2bea7",
-          "#d1d7cb",
-          "#f0f1ee"
-        ]
-      },
       "chalk": {
         "role": "neutral",
-        "displayName": "Chalk (dark ink)",
+        "displayName": "Chalk (photo dialog ink)",
         "tonalRamp": [
           "#2f291d",
           "#51462e",
@@ -164,119 +136,6 @@
           "#cabb9b",
           "#dcd5c6",
           "#f3f1ed"
-        ]
-      },
-      "chalk-soft": {
-        "role": "neutral",
-        "displayName": "Chalk Soft",
-        "tonalRamp": [
-          "#2a2723",
-          "#474239",
-          "#655d4e",
-          "#847862",
-          "#a39884",
-          "#bcb5a9",
-          "#d6d2cd",
-          "#f1f0ef"
-        ]
-      },
-      "night-construction-line": {
-        "role": "neutral",
-        "displayName": "Night Construction Line"
-      },
-      "night-grid-dot": {
-        "role": "neutral",
-        "displayName": "Night Grid Dot"
-      },
-      "zweigelt-night": {
-        "role": "primary",
-        "displayName": "Zweigelt Red, night",
-        "tonalRamp": [
-          "#331d19",
-          "#5a2e26",
-          "#843b2f",
-          "#b24734",
-          "#cc6c5b",
-          "#d49b91",
-          "#e2c6c1",
-          "#f4edeb"
-        ]
-      },
-      "veltliner-night": {
-        "role": "secondary",
-        "displayName": "Veltliner Green, night",
-        "tonalRamp": [
-          "#262c21",
-          "#3f4b35",
-          "#586b47",
-          "#718d58",
-          "#92ab7c",
-          "#b1c1a4",
-          "#d1d8ca",
-          "#f0f1ee"
-        ]
-      },
-      "apricot-night": {
-        "role": "tertiary",
-        "displayName": "Wachau Apricot, night",
-        "tonalRamp": [
-          "#362616",
-          "#60401f",
-          "#8f5a24",
-          "#c17324",
-          "#da944d",
-          "#ddb388",
-          "#e6d1bd",
-          "#f5f0ea"
-        ]
-      }
-    },
-    "themes": {
-      "note": "Tokens are CSS custom properties switched by html[data-theme] and prefers-color-scheme; light keys map to their night counterparts.",
-      "map": {
-        "--ground": [
-          "loess-linen",
-          "night-olive"
-        ],
-        "--ground-deep": [
-          "loess-linen-deep",
-          "night-olive-deep"
-        ],
-        "--ink": [
-          "warm-ink",
-          "chalk"
-        ],
-        "--ink-soft": [
-          "warm-ink-soft",
-          "chalk-soft"
-        ],
-        "--line": [
-          "construction-line",
-          "night-construction-line"
-        ],
-        "--dot": [
-          "grid-dot",
-          "night-grid-dot"
-        ],
-        "--red": [
-          "zweigelt-red",
-          "zweigelt-night"
-        ],
-        "--green": [
-          "veltliner-green",
-          "veltliner-night"
-        ],
-        "--apricot": [
-          "wachau-apricot",
-          "apricot-night"
-        ],
-        "--on-red": [
-          "paper-on-form",
-          "night-olive"
-        ],
-        "--on-green": [
-          "paper-on-form",
-          "night-olive"
         ]
       }
     },
@@ -381,14 +240,6 @@
       "css": ".ds-nav{display:flex;align-items:center;gap:24px;font-family:Jost,Futura,sans-serif;color:var(--ink,#1f1c18)}.ds-wordmark{display:inline-flex;align-items:center;gap:12px;margin-right:auto;font-weight:500;font-size:1.15rem;text-decoration:none;color:inherit}.ds-forms{display:inline-flex;align-items:center;gap:5px}.ds-c{width:14px;height:14px;border-radius:50%;background:var(--red,#9b2f28)}.ds-s{width:14px;height:14px;background:var(--green,#48683a)}.ds-t{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--apricot,#d4893c)}.ds-nav-item{padding:10px 0;font-weight:500;text-decoration:none;color:inherit;text-underline-offset:8px}.ds-nav-item:hover{text-decoration:underline;text-decoration-thickness:1px}.ds-nav-item[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--red,#9b2f28)}"
     },
     {
-      "name": "Theme Switch",
-      "kind": "custom",
-      "refersTo": "theme-switch-track",
-      "description": "Hollow ink track; red circle by day slides one unit and becomes a green square by night.",
-      "html": "<label class=\"ds-switch\"><input type=\"checkbox\"><span class=\"ds-track\"><span class=\"ds-knob\"></span></span></label>",
-      "css": ".ds-switch{display:inline-flex;cursor:pointer}.ds-switch input{position:absolute;opacity:0;width:1px;height:1px}.ds-track{position:relative;width:48px;height:24px;border:2px solid var(--ink,#1f1c18);box-sizing:border-box}.ds-knob{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--red,#9b2f28);transition:transform .5s cubic-bezier(.22,1,.36,1),border-radius .5s cubic-bezier(.22,1,.36,1),background-color .5s cubic-bezier(.22,1,.36,1)}.ds-switch input:checked+.ds-track .ds-knob{transform:translateX(24px);border-radius:0;background:var(--green,#48683a)}.ds-switch input:focus-visible+.ds-track{outline:2px solid var(--ink,#1f1c18);outline-offset:3px}"
-    },
-    {
       "name": "Exercise Frame, Square",
       "kind": "card",
       "refersTo": "exercise-square",
@@ -431,7 +282,7 @@
   ],
   "narrative": {
     "northStar": "The Vorkurs Worktable",
-    "overview": "A Bauhaus foundation-course worktable on loess linen with a 24px dot grid. Each project is a solved exercise of point, line and plane held at rest; motion only settles a form its last unit. Earthy pinned palette with rationed roles; the dark theme is the vineyard at night.",
+    "overview": "A Bauhaus foundation-course worktable on loess linen with a 24px dot grid. Each project is a solved exercise of point, line and plane held at rest; motion only settles a form its last unit. Earthy pinned palette with rationed roles; one light theme, no dark mode.",
     "keyCharacteristics": [
       "One 24px unit for grid, spacing and composition",
       "Red circle = active/primary, green square = structure, apricot triangle = notice",
@@ -482,7 +333,7 @@
       "Do set headings, nav and actions lowercase; body normal case.",
       "Do pair colour-coded state with weight, underline or shape.",
       "Do use the 4px slide or one-unit settle with the settle easing.",
-      "Do keep the dot grid as ground in both themes."
+      "Do keep the dot grid as ground."
     ],
     "donts": [
       "Don't use shadows, including hard offset shadows.",
