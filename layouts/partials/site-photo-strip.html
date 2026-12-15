@@ -1,0 +1,18 @@
+<section class="photo_strip wrapper" aria-labelledby="photos_head">
+  {{ partial "stitch.html" }}
+  <svg class="field_lines" aria-hidden="true" viewBox="0 0 1440 336" preserveAspectRatio="xMaxYMax slice">{{ partial "contours.html" }}</svg>
+  <h2 class="section_head" id="photos_head">{{ i18n "photos" }}<span class="section_head_dot" aria-hidden="true">.</span></h2>
+  {{ $photosSlice := slice }}
+  {{ range . }}{{ $photosSlice = $photosSlice | append . }}{{ end }}
+  <div class="photo_strip_grid">
+    {{ range $i, $p := first 5 (sort $photosSlice "date" "desc") }}
+    {{ $img := resources.Get (printf "photos/%s" $p.imageName) }}
+    {{ $thumb := cond (eq $i 0) ($img.Fill "1000x1000 webp q80 Smart") ($img.Fill "500x500 webp q75 Smart") }}
+    <a href="{{ "photos/" | relLangURL }}#{{ $p.imageName | urlize }}" class="photo_strip_item{{ if eq $i 0 }} photo_strip_lead{{ end }}">
+      <img src="{{ $thumb.RelPermalink }}" alt="" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" decoding="async" />
+      <span class="photo_strip_caption">{{ $p.description }}</span>
+    </a>
+    {{ end }}
+  </div>
+  <a href="{{ "photos/" | relLangURL }}" class="text_link photo_strip_more">{{ i18n "allPhotos" }}&nbsp;{{ partial "icon-arrow.html" }}</a>
+</section>

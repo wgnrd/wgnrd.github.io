@@ -1,3 +1,22 @@
 baseURL = 'https://wagnerdominik.at/'
-languageCode = 'en-us'
 title = 'Wagner Dominik'
+defaultContentLanguage = 'en'
+
+[languages.de]
+languageName = 'Deutsch'
+locale = 'de-AT'
+weight = 2
+
+[languages.en]
+languageName = 'English'
+locale = 'en'
+weight = 1
+
+# Expose the static photos to Hugo's image pipeline so pages can use resized versions.
+# Declaring an assets mount replaces the default, so "assets" is listed again.
+[[module.mounts]]
+source = 'assets'
+target = 'assets'
+[[module.mounts]]
+source = 'static/images'
+target = 'assets/photos'

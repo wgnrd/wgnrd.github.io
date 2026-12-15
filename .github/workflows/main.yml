@@ -28,14 +28,19 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: 'latest'
+          # pinned to the local version: newer releases need a separate Dart Sass binary for toCSS
+          hugo-version: '0.167.0'
           extended: true
 
       - name: Build
         run: hugo --minify
 
+      # pull requests only build, as a check; the site goes live from master alone
       - name: Deploy
+        if: github.event_name != 'pull_request'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
+          # without it each deploy wipes gh-pages' CNAME and the custom domain drops
+          cname: wagnerdominik.at

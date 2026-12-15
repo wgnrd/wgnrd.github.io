@@ -1,58 +1,179 @@
-@import 'def_color.scss';
-
-.portfolio {
-  background-color: var(--color-portfolio-background);
+// ---------- projects: one lead, then a staggered pair ----------
+.project_grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: $u;
+  row-gap: 4 * $u;
+  margin-top: 2 * $u;
 }
 
-.portfolio_wrapper {
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: calc(1rem + (8 - 1) * ((100vw - 5em) / (50 - 5)));
-  padding-right: calc(1rem + (8 - 1) * ((100vw - 5rem) / (50 - 5)));
+.project {
+  grid-column: span 6;
+  display: grid;
+  align-content: start;
 }
 
-.portfolio_cards {
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  flex-wrap: wrap;
+// the second piece sits a few units lower: a staggered pair, not a row of equal cards
+.project:nth-child(3) {
+  margin-top: 4 * $u;
 }
 
-.card {
-  flex: 1 1 300px;
-  border: 2px solid var(--color-card-border);
-  border-radius: 15px;
-  margin: 2em;
-  max-width: 500px;
-  min-width: 200px;
-  background-color: var(--color-card-background);
-}
-
-.card_image {
-  height: auto;
-  width: 100%;
-  border-radius: 12px 12px 0 0;
-}
-
-.card_body {
-  padding: 0 1rem 1rem;
-}
-
-.card_text {
-  margin-bottom: 1em;
-  font-weight: 400;
-}
-
-.card_button {
-  color: var(--color-card-button);
-  border: 1px solid var(--color-card-button);
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
-  text-decoration: none;
-  font-weight: 400;
-  &:hover {
-    background-color: var(--color-card-button);
-    color: $cultured;
+// the screenshot laid on a mat of deeper linen, a unit of margin all round
+.project_figure {
+  position: relative;
+  margin: 0;
+  padding: $u;
+  background: var(--ground-deep);
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
+}
+
+// a pen frame drawn twice round the mat, corners overshooting like a quick sketch
+.sketch_frame {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  overflow: visible;
+  pointer-events: none;
+  filter: url(#rough-0);
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+}
+
+
+.project_title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin: $u 0 0;
+  font-family: $serif;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.project_text {
+  margin: 8px 0 0;
+  max-width: 42ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+// the lead spans the width: a big screenshot, the name set like a heading beside it
+.project_lead {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: $u;
+  align-items: end;
+  .project_figure {
+    grid-column: 1 / span 8;
+  }
+  .project_body {
+    grid-column: 9 / span 4;
+    padding-bottom: $u;
+  }
+  .project_title {
+    margin: 0;
+    font-size: unquote('clamp(2.75rem, 1.5rem + 3.2vw, 4.5rem)');
+    line-height: 1;
+  }
+  .project_text {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: $wide) {
+  .project,
+  .project_lead .project_figure,
+  .project_lead .project_body {
+    grid-column: 1 / -1;
+  }
+  .project:nth-child(3) {
+    margin-top: 0;
+  }
+  .project_lead {
+    row-gap: $u;
+  }
+  .project_lead .project_body {
+    padding-bottom: 0;
+  }
+}
+
+// ---------- early experiments: one compact ruled row each, so the page keeps moving ----------
+.register_head {
+  margin: 3 * $u 0 0;
+  font-family: $serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.register {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.register_item {
+  display: grid;
+  grid-template-columns: 2 * $u auto 1fr auto;
+  gap: 0 $u;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  &:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.register_title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+// one line only: the full text would turn the list back into a block
+.register_text {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.register_actions {
+  display: flex;
+  gap: $u;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  .text_link {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: $wide) {
+  .register_item {
+    grid-template-columns: 2 * $u 1fr;
+  }
+  .register_text {
+    display: none;
+  }
+  .register_actions {
+    grid-column: 2;
+  }
+}
+
+// the work follows the band closely
+.projects .section_head {
+  padding-top: 3 * $u;
 }

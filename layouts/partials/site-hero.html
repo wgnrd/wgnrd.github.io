@@ -1,35 +1,29 @@
-<header class="hero">
-  {{ partial "site-header.html" .}}
-  <div class="hero_inner">
-    <div class="hero_illustration">
-      <svg
-        width="289"
-        height="225"
-        viewBox="0 0 289 225"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M21.2154 31.7776C11.7155 159.278 60.7151 202.778 70.7151 176.277C80.7151 149.777 81.715 105.403 94.215 104.778C106.122 104.182 109.409 141.92 109.694 145.505C109.71 145.705 109.722 145.847 109.745 146.047C110.164 149.773 115.201 190.919 133.109 187.695C133.695 187.589 134.266 187.408 134.806 187.157C139.151 185.138 160.269 173.22 179 125.5C192.984 89.873 216 42.9996 187.5 25.9999C159 9.00013 125 31.7776 130 58.4999C135 85.2222 220.5 99.7229 251 82"
-          stroke-width="40"
-          stroke-linecap="round"
-          stroke-linejoin="bevel"
-          class="hero_logo"
-        />
+{{/* the green band: Wachau terraces drawn by hand under the greeting */}}
+<section class="band grid_on" aria-labelledby="hero_heading">
+  {{ partial "rough-filters.html" }}
+  <svg class="terraces" aria-hidden="true" viewBox="0 0 1440 528" preserveAspectRatio="xMidYMax slice">
+    {{/* the hillside drawn once, stretched up the band so the terraces climb behind the text */}}
+    <g transform="scale(1 1.5714)">
+    {{ partial "hillside.html" }}
+    </g>
+  </svg>
+  <div class="band_inner wrapper">
+    <canvas class="ink_canvas" aria-hidden="true"></canvas>
+    <div class="hero_text">
+      <h1 class="hero_heading" id="hero_heading"><span class="stamp hero_greet">{{ i18n "heroGreeting" }}</span> {{ i18n "heroLine" }}</h1>
+      <p class="hero_place">{{ i18n "heroPlace" }}</p>
+      <ul class="hero_links">
+        <li><a href="https://github.com/wgnrd" class="text_link">{{ i18n "githubLabel" }}</a></li>
+        <li><a href="mailto:hallo@wagnerdominik.at" class="text_link">hallo@wagnerdominik.at</a></li>
+      </ul>
+    </div>
+    <div class="hero_sign">
+      <svg class="hero_w rough" aria-hidden="true" viewBox="0 0 289 225">
+        {{/* drawn twice: a wide stroke in the band colour first, so the terraces break off short of the W instead of crossing it */}}
+        <path class="hero_w_gap" pathLength="1" d="M21.2154 31.7776C11.7155 159.278 60.7151 202.778 70.7151 176.277C80.7151 149.777 81.715 105.403 94.215 104.778C106.122 104.182 109.409 141.92 109.694 145.505C110.164 149.773 115.201 190.919 133.109 187.695C139.151 185.138 160.269 173.22 179 125.5C192.984 89.873 216 42.9996 187.5 25.9999C159 9.00013 125 31.7776 130 58.4999C135 85.2222 220.5 99.7229 251 82" />
+        <path class="hero_w_ink" pathLength="1" d="M21.2154 31.7776C11.7155 159.278 60.7151 202.778 70.7151 176.277C80.7151 149.777 81.715 105.403 94.215 104.778C106.122 104.182 109.409 141.92 109.694 145.505C110.164 149.773 115.201 190.919 133.109 187.695C139.151 185.138 160.269 173.22 179 125.5C192.984 89.873 216 42.9996 187.5 25.9999C159 9.00013 125 31.7776 130 58.4999C135 85.2222 220.5 99.7229 251 82" />
       </svg>
     </div>
-    <div class="hero_content">
-      <span class="greeting"> &#128075; <br />Servus, I'm dominik</span>
-      <div class="hero_heading">
-        I like creating fun &amp;
-        <a
-          href="https://youtu.be/dQw4w9WgXcQ"
-          class="glitchy"
-          data="interactive"
-          >interactive</a
-        >
-        things on the web. I also do this for a living.
-      </div>
-    </div>
   </div>
-</header>
+</section>
+{{ with resources.Get "js/ink.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}

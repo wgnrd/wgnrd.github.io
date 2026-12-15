@@ -1,29 +1,29 @@
-<section class="portfolio">
-  <div class="wrapper">
-    <h1 class="section_header">Portfolio</h1>
-    <div class="portfolio_cards">
-      {{ range . }}
-      <!-- create imagepath from data -->
-      {{ $imagePath := printf "images/%s.png" .imageName}}
-      <!-- load the image, resize and fingerprint it -->
-      {{ $image:= resources.Get $imagePath }} {{ $image = $image.Fit "400x400"
-      }}
-      <div class="card">
-        <img
-          src="{{ $image.RelPermalink }}"
-          alt=""
-          class="card_image"
-          width="{{ .imageWidth }}"
-          height="{{ .imageHeight }}"
-        />
-        <div class="card_body">
-          <h2 class="card_title">{{ .title }}</h2>
-          <div class="card_text">{{ .text }}</div>
-          <a href="{{ .demoUrl }}" class="card_button prime">Demo</a>
-          <a href="{{ .codeUrl }}" class="card_button">Code</a>
-        </div>
-      </div>
-      {{ end }}
-    </div>
+<section class="projects wrapper" id="projects" aria-labelledby="projects_head">
+  <h2 class="section_head" id="projects_head">{{ i18n "portfolio" }}<span class="section_head_dot" aria-hidden="true">.</span></h2>
+  {{/* order comes from the data keys: the first three are shown with a screenshot, the rest are listed */}}
+  {{ $projects := slice }}
+  {{ range . }}{{ $projects = $projects | append . }}{{ end }}
+
+  <div class="project_grid">
+    {{ range $i, $p := first 3 $projects }}{{ partial "portfolio-card.html" (dict "p" $p "lead" (eq $i 0)) }}{{ end }}
   </div>
+
+  {{ with after 3 $projects }}
+  <h3 class="register_head">{{ i18n "earlier" }}</h3>
+  <ul class="register">
+    {{ range . }}
+    {{ $title := index . (printf "title_%s" site.Language.Lang) | default .title }}
+    {{ $text := index . (printf "text_%s" site.Language.Lang) | default .text }}
+    <li class="register_item">
+      <span class="year">{{ .year }}</span>
+      <h4 class="register_title">{{ $title }}</h4>
+      <p class="register_text">{{ $text }}</p>
+      <div class="register_actions">
+        <a href="{{ .demoUrl }}" target="_blank" rel="noopener" class="text_link" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if .demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}, {{ i18n "newTab" }}">{{ i18n "demo" }}{{ partial "icon-external.html" }}</a>
+        <a href="{{ .codeUrl }}" class="text_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
 </section>

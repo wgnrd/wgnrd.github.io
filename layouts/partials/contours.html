@@ -1,0 +1,5 @@
+{{/* contour rings of a hill, like a hiking map: one ring drawn by hand, repeated as it widens and drifts downhill */}}
+{{ $ring := "M-100 0 C -100 -55, -40 -75, 20 -70 S 110 -30, 105 10 S 50 70, -10 65 S -100 45, -100 0 Z" }}
+{{ range slice (slice 0.45 1180 236 -4) (slice 0.95 1172 240 3) (slice 1.5 1160 246 -2) (slice 2.1 1146 254 5) (slice 2.75 1130 262 -1) (slice 3.45 1112 272 4) (slice 4.2 1090 284 0) }}
+<path vector-effect="non-scaling-stroke" transform="translate({{ index . 1 }} {{ index . 2 }}) rotate({{ index . 3 }}) scale({{ index . 0 }})" d="{{ $ring }}" />
+{{ end }}
