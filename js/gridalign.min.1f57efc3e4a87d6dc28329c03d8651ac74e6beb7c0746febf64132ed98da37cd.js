@@ -1,0 +1,1 @@
+const surfaces=document.querySelectorAll(".grid_on"),align=()=>{surfaces.forEach(e=>{const t=e.getBoundingClientRect(),n=-((t.left+window.scrollX)%24)-1,s=-((t.top+window.scrollY)%24)-1;e.style.backgroundPosition=`${n}px ${s}px`})};align(),window.addEventListener("resize",align),window.addEventListener("load",align)
