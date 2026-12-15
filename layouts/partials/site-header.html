@@ -1,4 +1,3 @@
-{{ $js := resources.Get "js/themeswitch.js" | minify | fingerprint }}
 {{ $page := . }}
 <a class="skip_link" href="#main-content">{{ i18n "skipToContent" }}</a>
 <header class="site_header wrapper">
@@ -8,14 +7,8 @@
     {{ $url := .url | relLangURL }}
     <a href="{{ $url }}" class="nav_item lc"{{ if eq $page.RelPermalink $url }} aria-current="page"{{ end }}>{{ i18n .key }}</a>
     {{ end }}
-    {{/* the language switch mirrors the theme switch: one unit high, the current half inked */}}
+    {{/* the language switch: one unit high, the current half inked */}}
     <span class="lang_seg"><span class="lang_on" aria-hidden="true">{{ site.Language.Lang }}</span>{{ range $page.Translations }}<a href="{{ .RelPermalink }}" class="lang_off" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}" aria-label="{{ .Language.LanguageName }}">{{ .Language.Lang }}</a>{{ end }}</span>
   </nav>
-  <label class="theme_switch">
-    <input type="checkbox" name="theme_switch" aria-label="{{ i18n "darkTheme" }}" />
-    <span class="theme_track" aria-hidden="true"><span class="theme_knob"></span></span>
-    <span class="theme_word" aria-hidden="true">{{ i18n "dark" }}</span>
-  </label>
 </header>
-<script defer src="{{ $js.Permalink }}"></script>
 {{ with resources.Get "js/gridalign.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}

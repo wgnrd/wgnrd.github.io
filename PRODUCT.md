@@ -34,7 +34,7 @@ He is a working developer who builds small, finished, useful web apps in his own
 - No client or employer project work may be shown. Only his own projects appear.
 - Photos are resized through Hugo's image pipeline (`static/images` is mounted as `assets/photos`). Never ship the originals.
 - Fonts are self-hosted. No third-party requests (Austrian/GDPR expectations).
-- Light and dark themes exist, with a no-flash theme script. Reduced motion is respected.
+- Light theme only; there is no dark mode. Reduced motion is respected.
 
 ## Brand Commitments
 
@@ -63,4 +63,4 @@ He is a working developer who builds small, finished, useful web apps in his own
 - Keyboard-reachable everything (the photo dialog is already native `<dialog>`).
 - Visible focus.
 - Reduced-motion fallbacks.
-- WCAG AA contrast in both themes.
+- WCAG AA contrast.
