@@ -1,30 +1,37 @@
 <section class="photos">
+  {{ partial "rough-filters.html" }}
   <div class="wrapper">
-    <h1 class="section_header">Photos</h1>
-    <p class="photos_headline">Everyone is an artist until rent is due</p>
+    <div class="photos_head">
+      <svg class="field_lines" aria-hidden="true" viewBox="0 0 1440 336" preserveAspectRatio="xMaxYMax slice">{{ partial "contours.html" }}</svg>
+      <h1 class="page_title">{{ i18n "photos" }}<span class="section_head_dot" aria-hidden="true">.</span></h1>
+      <p class="page_lead">{{ i18n "photosHeadline" }}</p>
+    </div>
     <div class="photos_cards">
       {{ $photosSlice := slice }}
-      {{ range $key, $value := . }}
-        {{ $photosSlice = $photosSlice | append $value }}
-      {{ end }}
+      {{ range $key, $value := . }}{{ $photosSlice = $photosSlice | append $value }}{{ end }}
+      {{/* imageName includes the extension; static/images/ is mounted as assets/photos/ for resizing */}}
       {{ range sort $photosSlice "date" "desc" }}
-      <!-- create imagepath from data - photos are in static/images/ -->
-      <!-- imageName should include extension (e.g., "photo1.jpg") -->
-      {{ $imagePath := printf "/images/%s" .imageName}}
-      <div class="card">
-        <img
-          src="{{ $imagePath }}"
-          alt="{{ .description }}"
-          class="card_image"
-          loading="lazy"
-        />
+      {{ $img := resources.Get (printf "photos/%s" .imageName) }}
+      {{ $thumb := $img.Resize "800x webp q78" }}
+      {{ $full := $img.Resize "2000x webp q82" }}
+      <div class="card" id="{{ .imageName | urlize }}">
+        <button type="button" class="card_open" aria-haspopup="dialog" aria-label="{{ i18n "openPhoto" (dict "Title" .description) }}">
+          <img src="{{ $thumb.RelPermalink }}" data-full="{{ $full.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .description }}" class="card_image" loading="lazy" decoding="async" />
+        </button>
         <div class="card_body">
-          <div class="card_date">{{ $date := time .date }}{{ $date.Format "January 2, 2006" }}</div>
+          <div class="card_date">{{ time.Format ":date_long" .date }}</div>
           <div class="card_text">{{ .description }}</div>
         </div>
       </div>
       {{ end }}
     </div>
   </div>
+  <dialog class="photo_modal" aria-labelledby="photo_modal_description">
+    <button type="button" class="photo_modal_close" aria-label="{{ i18n "close" }}">&times;</button>
+    <div class="photo_modal_info">
+      <div class="photo_modal_date"></div>
+      <div class="photo_modal_description" id="photo_modal_description"></div>
+    </div>
+  </dialog>
 </section>
 

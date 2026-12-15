@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T08:36:02+00:00",
+  "title": "Design System: Wagner Dominik",
+  "extensions": {
+    "colorMeta": {
+      "loess-linen": {
+        "role": "neutral",
+        "displayName": "Loess Linen",
+        "tonalRamp": [
+          "#2f291e",
+          "#51462f",
+          "#75633d",
+          "#9c8249",
+          "#b9a16f",
+          "#c9bb9c",
+          "#dcd5c6",
+          "#f2f1ed"
+        ]
+      },
+      "loess-linen-deep": {
+        "role": "neutral",
+        "displayName": "Loess Linen Deep",
+        "tonalRamp": [
+          "#2e291e",
+          "#504530",
+          "#74633f",
+          "#9a814c",
+          "#b7a071",
+          "#c8ba9d",
+          "#dbd5c7",
+          "#f2f1ed"
+        ]
+      },
+      "warm-ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "tonalRamp": [
+          "#292723",
+          "#45413a",
+          "#635b50",
+          "#807565",
+          "#a09688",
+          "#bab4ab",
+          "#d5d2ce",
+          "#f1f0ef"
+        ]
+      },
+      "warm-ink-soft": {
+        "role": "neutral",
+        "displayName": "Warm Ink Soft",
+        "tonalRamp": [
+          "#292723",
+          "#46413a",
+          "#635b50",
+          "#817565",
+          "#a19687",
+          "#bab4ab",
+          "#d5d2cd",
+          "#f1f0ef"
+        ]
+      },
+      "construction-line": {
+        "role": "neutral",
+        "displayName": "Construction Line"
+      },
+      "grid-dot": {
+        "role": "neutral",
+        "displayName": "Grid Dot"
+      },
+      "zweigelt-red": {
+        "role": "primary",
+        "displayName": "Zweigelt Red",
+        "tonalRamp": [
+          "#331b19",
+          "#5a2925",
+          "#84332e",
+          "#b23b33",
+          "#cd625b",
+          "#d59490",
+          "#e2c2c0",
+          "#f4eceb"
+        ]
+      },
+      "veltliner-green": {
+        "role": "secondary",
+        "displayName": "Veltliner Green",
+        "tonalRamp": [
+          "#242d20",
+          "#3b4c33",
+          "#516e44",
+          "#679154",
+          "#89af78",
+          "#acc3a2",
+          "#ced9c9",
+          "#eff2ee"
+        ]
+      },
+      "wachau-apricot": {
+        "role": "tertiary",
+        "displayName": "Wachau Apricot",
+        "tonalRamp": [
+          "#342618",
+          "#5c4023",
+          "#885a2b",
+          "#b8742e",
+          "#d29556",
+          "#d8b38d",
+          "#e3d1bf",
+          "#f4f0eb"
+        ]
+      },
+      "paper-on-form": {
+        "role": "neutral",
+        "displayName": "Paper on Form",
+        "tonalRamp": [
+          "#31291c",
+          "#54452b",
+          "#7b6237",
+          "#a58041",
+          "#c1a067",
+          "#cdba98",
+          "#ded5c4",
+          "#f3f1ec"
+        ]
+      },
+      "night-olive": {
+        "role": "neutral",
+        "displayName": "Night Olive (dark ground)",
+        "tonalRamp": [
+          "#272b22",
+          "#414937",
+          "#5c684b",
+          "#76885d",
+          "#97a781",
+          "#b4bea7",
+          "#d2d7cb",
+          "#f0f1ee"
+        ]
+      },
+      "night-olive-deep": {
+        "role": "neutral",
+        "displayName": "Night Olive Deep",
+        "tonalRamp": [
+          "#262b22",
+          "#404937",
+          "#59684b",
+          "#73885d",
+          "#94a781",
+          "#b2bea7",
+          "#d1d7cb",
+          "#f0f1ee"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk (dark ink)",
+        "tonalRamp": [
+          "#2f291d",
+          "#51462e",
+          "#76643c",
+          "#9e8248",
+          "#baa26d",
+          "#cabb9b",
+          "#dcd5c6",
+          "#f3f1ed"
+        ]
+      },
+      "chalk-soft": {
+        "role": "neutral",
+        "displayName": "Chalk Soft",
+        "tonalRamp": [
+          "#2a2723",
+          "#474239",
+          "#655d4e",
+          "#847862",
+          "#a39884",
+          "#bcb5a9",
+          "#d6d2cd",
+          "#f1f0ef"
+        ]
+      },
+      "night-construction-line": {
+        "role": "neutral",
+        "displayName": "Night Construction Line"
+      },
+      "night-grid-dot": {
+        "role": "neutral",
+        "displayName": "Night Grid Dot"
+      },
+      "zweigelt-night": {
+        "role": "primary",
+        "displayName": "Zweigelt Red, night",
+        "tonalRamp": [
+          "#331d19",
+          "#5a2e26",
+          "#843b2f",
+          "#b24734",
+          "#cc6c5b",
+          "#d49b91",
+          "#e2c6c1",
+          "#f4edeb"
+        ]
+      },
+      "veltliner-night": {
+        "role": "secondary",
+        "displayName": "Veltliner Green, night",
+        "tonalRamp": [
+          "#262c21",
+          "#3f4b35",
+          "#586b47",
+          "#718d58",
+          "#92ab7c",
+          "#b1c1a4",
+          "#d1d8ca",
+          "#f0f1ee"
+        ]
+      },
+      "apricot-night": {
+        "role": "tertiary",
+        "displayName": "Wachau Apricot, night",
+        "tonalRamp": [
+          "#362616",
+          "#60401f",
+          "#8f5a24",
+          "#c17324",
+          "#da944d",
+          "#ddb388",
+          "#e6d1bd",
+          "#f5f0ea"
+        ]
+      }
+    },
+    "themes": {
+      "note": "Tokens are CSS custom properties switched by html[data-theme] and prefers-color-scheme; light keys map to their night counterparts.",
+      "map": {
+        "--ground": [
+          "loess-linen",
+          "night-olive"
+        ],
+        "--ground-deep": [
+          "loess-linen-deep",
+          "night-olive-deep"
+        ],
+        "--ink": [
+          "warm-ink",
+          "chalk"
+        ],
+        "--ink-soft": [
+          "warm-ink-soft",
+          "chalk-soft"
+        ],
+        "--line": [
+          "construction-line",
+          "night-construction-line"
+        ],
+        "--dot": [
+          "grid-dot",
+          "night-grid-dot"
+        ],
+        "--red": [
+          "zweigelt-red",
+          "zweigelt-night"
+        ],
+        "--green": [
+          "veltliner-green",
+          "veltliner-night"
+        ],
+        "--apricot": [
+          "wachau-apricot",
+          "apricot-night"
+        ],
+        "--on-red": [
+          "paper-on-form",
+          "night-olive"
+        ],
+        "--on-green": [
+          "paper-on-form",
+          "night-olive"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero line; footer closing line at up to 5rem. Lowercase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads with a hollow ink marker. Lowercase."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names in exercises. Lowercase."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Register entries, dialog caption."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, normal case, 34-65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Years in red beside titles, tabular numerals."
+      }
+    },
+    "grid": {
+      "unit": "24px",
+      "dot": "radial-gradient(circle, var(--dot) 1.1px, transparent 1.5px) at 24px pitch",
+      "wrapper": "1248px (52 units), 48px side padding, 24px below 640px"
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The only easing: damped settle for every transition and keyframe."
+      },
+      {
+        "name": "settle-x",
+        "value": "from translateX(-24px), 1.2s",
+        "purpose": "Hero circle arrives one unit off and comes to rest."
+      },
+      {
+        "name": "settle-y",
+        "value": "from translateY(24px), 1.2s, 0.1s delay",
+        "purpose": "Hero green square arrives one unit low."
+      },
+      {
+        "name": "draw",
+        "value": "stroke-dashoffset 1000 to 0, 2.4s, 0.4s delay",
+        "purpose": "The hand-drawn W, the page's one line."
+      },
+      {
+        "name": "hover-slide",
+        "value": "translate 4px, 0.8s (button mark 0.5s)",
+        "purpose": "Hover feedback: slide, never lift."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none; transition: none",
+        "purpose": "All motion off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "640px"
+      },
+      {
+        "name": "wide",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Red block with a paper disc carrying the SVG arrow; one per project for the demo.",
+      "html": "<a href=\"#\" class=\"ds-btn\">try it <span class=\"ds-btn-mark\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 8px 0 20px;font-family:Jost,Futura,sans-serif;font-weight:500;text-decoration:none;text-transform:lowercase;background:var(--red,#9b2f28);color:var(--on-red,#f4ede1);transition:background-color .3s cubic-bezier(.22,1,.36,1)}.ds-btn-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--on-red,#f4ede1);color:var(--red,#9b2f28);transition:transform .5s cubic-bezier(.22,1,.36,1)}.ds-btn:hover .ds-btn-mark,.ds-btn:focus-visible .ds-btn-mark{transform:translateX(4px)}.ds-btn:focus-visible{outline:2px solid var(--ink,#1f1c18);outline-offset:3px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Lowercase underlined secondary action; underline thickens and turns red on hover.",
+      "html": "<a href=\"#\" class=\"ds-text-link\">code</a>",
+      "css": ".ds-text-link{display:inline-flex;align-items:center;min-height:48px;font-family:Jost,Futura,sans-serif;font-weight:500;text-transform:lowercase;color:var(--ink,#1f1c18);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.ds-text-link:hover{text-decoration-thickness:2px;text-decoration-color:var(--red,#9b2f28)}.ds-text-link:focus-visible{outline:2px solid var(--ink,#1f1c18);outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Wordmark with three forms, lowercase items, red 2px underline on the current page.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\"><span class=\"ds-forms\"><i class=\"ds-c\"></i><i class=\"ds-s\"></i><i class=\"ds-t\"></i></span>wagner dominik</a><a class=\"ds-nav-item\" aria-current=\"page\" href=\"#\">projects</a><a class=\"ds-nav-item\" href=\"#\">photos</a><a class=\"ds-nav-item\" href=\"#\">de</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;font-family:Jost,Futura,sans-serif;color:var(--ink,#1f1c18)}.ds-wordmark{display:inline-flex;align-items:center;gap:12px;margin-right:auto;font-weight:500;font-size:1.15rem;text-decoration:none;color:inherit}.ds-forms{display:inline-flex;align-items:center;gap:5px}.ds-c{width:14px;height:14px;border-radius:50%;background:var(--red,#9b2f28)}.ds-s{width:14px;height:14px;background:var(--green,#48683a)}.ds-t{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--apricot,#d4893c)}.ds-nav-item{padding:10px 0;font-weight:500;text-decoration:none;color:inherit;text-underline-offset:8px}.ds-nav-item:hover{text-decoration:underline;text-decoration-thickness:1px}.ds-nav-item[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--red,#9b2f28)}"
+    },
+    {
+      "name": "Theme Switch",
+      "kind": "custom",
+      "refersTo": "theme-switch-track",
+      "description": "Hollow ink track; red circle by day slides one unit and becomes a green square by night.",
+      "html": "<label class=\"ds-switch\"><input type=\"checkbox\"><span class=\"ds-track\"><span class=\"ds-knob\"></span></span></label>",
+      "css": ".ds-switch{display:inline-flex;cursor:pointer}.ds-switch input{position:absolute;opacity:0;width:1px;height:1px}.ds-track{position:relative;width:48px;height:24px;border:2px solid var(--ink,#1f1c18);box-sizing:border-box}.ds-knob{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--red,#9b2f28);transition:transform .5s cubic-bezier(.22,1,.36,1),border-radius .5s cubic-bezier(.22,1,.36,1),background-color .5s cubic-bezier(.22,1,.36,1)}.ds-switch input:checked+.ds-track .ds-knob{transform:translateX(24px);border-radius:0;background:var(--green,#48683a)}.ds-switch input:focus-visible+.ds-track{outline:2px solid var(--ink,#1f1c18);outline-offset:3px}"
+    },
+    {
+      "name": "Exercise Frame, Square",
+      "kind": "card",
+      "refersTo": "exercise-square",
+      "description": "Green plane, dashed outline one unit off, inset screenshot, overlapping red point.",
+      "html": "<figure class=\"ds-ex\"><span class=\"ds-plane\"></span><span class=\"ds-outline\"></span><span class=\"ds-point\"></span><span class=\"ds-shot\"></span></figure>",
+      "css": ".ds-ex{position:relative;width:240px;aspect-ratio:1;margin:24px 48px 0 0}.ds-plane{position:absolute;inset:0 24px 24px 0;background:var(--green,#48683a)}.ds-outline{position:absolute;inset:24px 0 0 24px;border:1.5px dashed var(--line,rgba(31,28,24,.5))}.ds-point{position:absolute;z-index:1;right:-24px;top:-48px;width:120px;height:120px;border-radius:50%;background:var(--red,#9b2f28)}.ds-shot{position:absolute;z-index:2;inset:24px 48px 48px 24px;background:var(--ground,#ebe3d2);transition:transform .8s cubic-bezier(.22,1,.36,1)}.ds-ex:hover .ds-shot{transform:translate(4px,4px)}"
+    },
+    {
+      "name": "Exercise Frame, Circle",
+      "kind": "card",
+      "refersTo": "exercise-circle",
+      "description": "Red disc holding the screenshot, crossed by one ink line, green square point.",
+      "html": "<figure class=\"ds-exc\"><span class=\"ds-disc\"></span><span class=\"ds-line\"></span><span class=\"ds-sq\"></span><span class=\"ds-shotc\"></span></figure>",
+      "css": ".ds-exc{position:relative;width:240px;aspect-ratio:1;margin:0 0 0 24px}.ds-disc{position:absolute;inset:0;border-radius:50%;background:var(--red,#9b2f28)}.ds-line{position:absolute;left:-24px;right:24px;top:50%;border-top:1.5px solid var(--ink,#1f1c18)}.ds-sq{position:absolute;z-index:1;left:4%;bottom:4%;width:96px;height:96px;background:var(--green,#48683a)}.ds-shotc{position:absolute;z-index:2;left:18%;top:18%;width:64%;height:64%;background:var(--ground,#ebe3d2);transition:transform .8s cubic-bezier(.22,1,.36,1)}.ds-exc:hover .ds-shotc{transform:translate(4px,4px)}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "section-head",
+      "description": "Hollow ink marker plus lowercase headline; no kicker.",
+      "html": "<h2 class=\"ds-head\"><span class=\"ds-ring\"></span>photos</h2>",
+      "css": ".ds-head{display:flex;align-items:center;gap:14px;margin:0;font-family:Jost,Futura,sans-serif;font-weight:500;font-size:3rem;line-height:1;letter-spacing:-.015em;text-transform:lowercase;color:var(--ink,#1f1c18)}.ds-ring{width:.42em;height:.42em;border:2px solid var(--ink,#1f1c18);border-radius:50%}"
+    },
+    {
+      "name": "Register Row",
+      "kind": "custom",
+      "refersTo": "register",
+      "description": "Ruled course-register row: form, year, text, links.",
+      "html": "<ul class=\"ds-reg\"><li><span class=\"ds-rf\"></span><span class=\"ds-yr\">2018</span><div><p class=\"ds-rt\">maze generator</p><p class=\"ds-rx\">Draws and solves mazes.</p></div><a href=\"#\">demo</a></li></ul>",
+      "css": ".ds-reg{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink,#1f1c18);font-family:Jost,Futura,sans-serif;color:var(--ink,#1f1c18)}.ds-reg li{display:grid;grid-template-columns:48px 96px 1fr auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line,rgba(31,28,24,.5))}.ds-rf{align-self:center;width:14px;height:14px;background:var(--green,#48683a)}.ds-yr{font-size:.95rem;font-weight:500;color:var(--red,#9b2f28);letter-spacing:.04em;font-variant-numeric:tabular-nums}.ds-rt{margin:0;font-size:1.35rem;font-weight:500}.ds-rx{margin:4px 0 0;color:var(--ink-soft,#5a5145)}.ds-reg a{color:inherit;font-weight:500;text-underline-offset:6px}"
+    },
+    {
+      "name": "Footer Terraces",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "Green structure block closing every page, terrace contour lines behind.",
+      "html": "<footer class=\"ds-foot\"><svg viewBox=\"0 0 400 120\" preserveAspectRatio=\"none\"><path d=\"M0 40 C100 20 300 60 400 30\"/><path d=\"M0 70 C120 50 280 90 400 60\"/><path d=\"M0 100 C140 80 260 120 400 90\"/></svg><p>servus.</p></footer>",
+      "css": ".ds-foot{position:relative;overflow:hidden;padding:72px 48px 48px;background:var(--green,#48683a);color:var(--on-green,#f4ede1);font-family:Jost,Futura,sans-serif}.ds-foot svg{position:absolute;inset:0;width:100%;height:100%}.ds-foot path{fill:none;stroke:var(--on-green,#f4ede1);stroke-width:1.25;opacity:.35;vector-effect:non-scaling-stroke}.ds-foot p{position:relative;margin:0;font-size:4rem;font-weight:500;line-height:1;letter-spacing:-.02em;text-transform:lowercase}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Vorkurs Worktable",
+    "overview": "A Bauhaus foundation-course worktable on loess linen with a 24px dot grid. Each project is a solved exercise of point, line and plane held at rest; motion only settles a form its last unit. Earthy pinned palette with rationed roles; the dark theme is the vineyard at night.",
+    "keyCharacteristics": [
+      "One 24px unit for grid, spacing and composition",
+      "Red circle = active/primary, green square = structure, apricot triangle = notice",
+      "Flat cut paper: no shadows, no colour gradients, square or full-circle only",
+      "Jost only; headings, nav and actions lowercase",
+      "Dashed construction outlines one unit off their forms"
+    ],
+    "rules": [
+      {
+        "name": "The Rationed Forms Rule",
+        "body": "Red means active/primary, green structure, apricot notice. No colour outside its role.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hollow Marker Rule",
+        "body": "Section heads carry hollow ink markers so labels never borrow a form colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Kleinschreibung Rule",
+        "body": "Headings, nav, wordmark, button and link labels lowercase; body copy normal case.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Jost only; hierarchy from size and weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Unit Rule",
+        "body": "Composition geometry in whole 24px units; outlines exactly one unit off.",
+        "section": "layout"
+      },
+      {
+        "name": "The Empty Field Rule",
+        "body": "Each section composition leaves one field empty on purpose.",
+        "section": "layout"
+      },
+      {
+        "name": "The Cut Paper Rule",
+        "body": "No shadows. Responses slide, never lift.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do snap composition geometry to whole 24px units.",
+      "Do give each exercise exactly one overlapping form.",
+      "Do set headings, nav and actions lowercase; body normal case.",
+      "Do pair colour-coded state with weight, underline or shape.",
+      "Do use the 4px slide or one-unit settle with the settle easing.",
+      "Do keep the dot grid as ground in both themes."
+    ],
+    "donts": [
+      "Don't use shadows, including hard offset shadows.",
+      "Don't use colour gradients or fades; the dot pattern is the only background image.",
+      "Don't add kickers or eyebrow labels above headings.",
+      "Don't use apricot decoratively; notice and the wordmark's three forms only.",
+      "Don't round corners; square or full circle.",
+      "Don't add icon glyphs or icon fonts; the SVG arrow is the only icon.",
+      "Don't add a second typeface.",
+      "Don't write availability, for-hire or service copy (binding NDA).",
+      "Don't fill a section's deliberately empty field."
+    ]
+  }
+}

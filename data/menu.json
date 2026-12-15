@@ -1,10 +1,10 @@
 {
   "01": {
-    "text": "Home",
-    "url": "/"
+    "key": "portfolio",
+    "url": "/#projects"
   },
   "02": {
-    "text": "Photos",
-    "url": "/photos"
+    "key": "photos",
+    "url": "/photos/"
   }
 }
