@@ -202,33 +202,32 @@
 .photos_head {
   position: relative;
 }
-.sheet_circle {
+// contour rings of a hill, drawn in red: they swell up behind the heading and run under the prints
+.field_lines {
   position: absolute;
-  right: -6 * $u;
-  top: 4 * $u;
-  width: 14 * $u;
-  height: 14 * $u;
-  border-radius: 50%;
-  background-color: var(--red);
-  // the notebook grid runs on across the disc; gridalign.js snaps it to the page grid
-  background-image: radial-gradient(circle, var(--dot-on-red) 1.1px, transparent 1.5px);
-  background-size: $u $u;
-}
-// the crossing line only where nothing sits under it
-.photos_head .sheet_circle {
-  &::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    top: 50%;
-    width: 40 * $u;
-    border-top: 1.5px solid var(--ink);
+  z-index: 0;
+  top: 2 * $u;
+  // full bleed: from the left edge of the page to the right
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 16 * $u;
+  overflow: visible;
+  filter: url(#rough-0);
+  path {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.45;
   }
 }
-.photos_head .sheet_circle {
-  top: 0;
-  width: 10 * $u;
-  height: 10 * $u;
+// on the homepage the rings start under the heading, clear of the stitched seam above it
+.photo_strip .field_lines {
+  top: 7 * $u;
+}
+// on the photos page the lines start lower, so they never cross the title or its line
+.photos_head .field_lines {
+  top: 5 * $u;
 }
 .photo_strip_grid,
 .photo_strip .section_head,
@@ -239,10 +238,7 @@
   z-index: 1;
 }
 @media (max-width: $wide) {
-  .sheet_circle {
-    width: 8 * $u;
-    height: 8 * $u;
-    right: -4 * $u;
-    top: 3 * $u;
+  .field_lines {
+    height: 10 * $u;
   }
 }

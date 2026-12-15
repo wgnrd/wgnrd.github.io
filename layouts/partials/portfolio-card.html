@@ -7,13 +7,14 @@
 {{ $image := cond $lead ($src.Resize "1200x webp q82") ($src.Fill "800x600 Top webp q80") }}
 <article class="project{{ if $lead }} project_lead{{ end }}">
   <figure class="project_figure">
+    {{ partial "sketch-frame.html" }}
     <img src="{{ $image.RelPermalink }}" alt="{{ i18n "screenshotOf" (dict "Title" $title) }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" />
   </figure>
   <div class="project_body">
     <h3 class="project_title">{{ $title }} <span class="year">{{ $p.year }}</span></h3>
     <p class="project_text">{{ $text }}</p>
     <div class="actions">
-      <a href="{{ $p.demoUrl }}" class="{{ if $lead }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}{{ if $lead }} <span class="btn_mark" aria-hidden="true">{{ partial "icon-arrow.html" }}</span>{{ end }}</a>
+      <a href="{{ $p.demoUrl }}" target="_blank" rel="noopener" class="{{ if $lead }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}, {{ i18n "newTab" }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}{{ if $lead }} <span class="btn_mark" aria-hidden="true">{{ partial "icon-external.html" }}</span>{{ else }}{{ partial "icon-external.html" }}{{ end }}</a>
       <a href="{{ $p.codeUrl }}" class="text_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
     </div>
   </div>

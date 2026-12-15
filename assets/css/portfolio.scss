@@ -31,6 +31,24 @@
   }
 }
 
+// a pen frame drawn twice round the mat, corners overshooting like a quick sketch
+.sketch_frame {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  overflow: visible;
+  pointer-events: none;
+  filter: url(#rough-0);
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+}
+
 
 .project_title {
   display: flex;
@@ -91,47 +109,53 @@
   }
 }
 
-// ---------- early experiments: a ruled list, like a course register ----------
+// ---------- early experiments: one compact ruled row each, so the page keeps moving ----------
 .register_head {
   margin: 3 * $u 0 0;
-  font-family: $serif;
-  font-weight: 400;
-  font-size: 2rem;
-}
-
-.register {
-  margin: $u 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 2px solid var(--ink);
-}
-
-.register_item {
-  display: grid;
-  grid-template-columns: 4 * $u 1fr auto;
-  gap: $u;
-  align-items: baseline;
-  padding: $u 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.register_title {
-  margin: 0;
   font-family: $serif;
   font-weight: 400;
   font-size: 1.5rem;
 }
 
+.register {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.register_item {
+  display: grid;
+  grid-template-columns: 2 * $u auto 1fr auto;
+  gap: 0 $u;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  &:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.register_title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+// one line only: the full text would turn the list back into a block
 .register_text {
-  margin: 4px 0 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--ink-soft);
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 .register_actions {
   display: flex;
   gap: $u;
   white-space: nowrap;
+  font-size: 0.9375rem;
   .text_link {
     min-height: 44px;
   }
@@ -139,12 +163,13 @@
 
 @media (max-width: $wide) {
   .register_item {
-    grid-template-columns: 1fr;
-    row-gap: 4px;
+    grid-template-columns: 2 * $u 1fr;
+  }
+  .register_text {
+    display: none;
   }
   .register_actions {
-    flex-wrap: wrap;
-    white-space: normal;
+    grid-column: 2;
   }
 }
 

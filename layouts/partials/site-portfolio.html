@@ -11,18 +11,16 @@
   {{ with after 3 $projects }}
   <h3 class="register_head">{{ i18n "earlier" }}</h3>
   <ul class="register">
-    {{ range $i, $p := . }}
-    {{ $title := index $p (printf "title_%s" site.Language.Lang) | default $p.title }}
-    {{ $text := index $p (printf "text_%s" site.Language.Lang) | default $p.text }}
+    {{ range . }}
+    {{ $title := index . (printf "title_%s" site.Language.Lang) | default .title }}
+    {{ $text := index . (printf "text_%s" site.Language.Lang) | default .text }}
     <li class="register_item">
-      <span class="year">{{ $p.year }}</span>
-      <div>
-        <h4 class="register_title">{{ $title }}</h4>
-        <p class="register_text">{{ $text }}</p>
-      </div>
+      <span class="year">{{ .year }}</span>
+      <h4 class="register_title">{{ $title }}</h4>
+      <p class="register_text">{{ $text }}</p>
       <div class="register_actions">
-        <a href="{{ $p.demoUrl }}" class="text_link" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}</a>
-        <a href="{{ $p.codeUrl }}" class="text_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
+        <a href="{{ .demoUrl }}" target="_blank" rel="noopener" class="text_link" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if .demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}, {{ i18n "newTab" }}">{{ i18n "demo" }}{{ partial "icon-external.html" }}</a>
+        <a href="{{ .codeUrl }}" class="text_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
       </div>
     </li>
     {{ end }}

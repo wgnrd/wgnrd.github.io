@@ -1,5 +1,6 @@
 <section class="photo_strip wrapper" aria-labelledby="photos_head">
-  <span class="sheet_circle grid_on" aria-hidden="true"></span>
+  {{ partial "stitch.html" }}
+  <svg class="field_lines" aria-hidden="true" viewBox="0 0 1440 336" preserveAspectRatio="xMaxYMax slice">{{ partial "contours.html" }}</svg>
   <h2 class="section_head" id="photos_head">{{ i18n "photos" }}<span class="section_head_dot" aria-hidden="true">.</span></h2>
   {{ $photosSlice := slice }}
   {{ range . }}{{ $photosSlice = $photosSlice | append . }}{{ end }}
