@@ -1,5 +1,16 @@
 {
-  "00bc": {
+  "00dg": {
+    "title": "DealGauge",
+    "text": "A browser extension for willhaben.at that tells you whether a used car is a good deal. It remembers the listings you have looked at, compares each new car with similar ones by age and mileage, and shows the expected price right next to the asking price. Everything stays in your browser.",
+    "demoUrl": "https://github.com/wgnrd/DealGauge/releases",
+    "codeUrl": "https://github.com/wgnrd/DealGauge",
+    "imageName": "DealGauge",
+    "imageHeight": "708",
+    "imageWidth": "1062",
+    "text_de": "Eine Browser-Erweiterung für willhaben.at, die zeigt, ob ein Gebrauchtwagen ein guter Deal ist. Sie merkt sich die Anzeigen, die man schon angesehen hat, vergleicht jedes neue Auto mit ähnlichen nach Alter und Kilometerstand und zeigt den erwarteten Preis direkt neben dem Verkaufspreis. Alles bleibt im eigenen Browser.",
+    "year": 2026
+  },
+  "01bc": {
     "title": "BiteCraft",
     "text": "Turn family recipes into beautiful recipe cards: edit on one side, see the finished card on the other. Everything saves automatically in the browser, can be shared as a link and exported as an image.",
     "demoUrl": "https://bitecraft.wagnerdominik.at/",
