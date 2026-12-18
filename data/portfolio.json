@@ -1,5 +1,16 @@
 {
-  "00dg": {
+  "00lk": {
+    "title": "lurk",
+    "text": "A self-hosted frontend for watching Twitch streams without an account or tracking: video, chat and stream info, plus optional accounts for follows, labels and multiview. It runs on your own server with Docker, which is also why there is no public demo: a public instance would be an open stream relay.",
+    "demoUrl": "https://github.com/wgnrd/lurk#self-hosting",
+    "codeUrl": "https://github.com/wgnrd/lurk",
+    "imageName": "Lurk",
+    "imageHeight": "900",
+    "imageWidth": "1440",
+    "text_de": "Ein selbst gehostetes Frontend, um Twitch-Streams ohne Konto und ohne Tracking zu schauen: Video, Chat und Stream-Infos, dazu optionale Konten für Follows, Labels und Multiview. Es läuft mit Docker auf dem eigenen Server, deshalb gibt es auch keine öffentliche Demo: Eine öffentliche Instanz wäre ein offenes Stream-Relay.",
+    "year": 2026
+  },
+  "01dg": {
     "title": "DealGauge",
     "text": "A browser extension for willhaben.at that tells you whether a used car is a good deal. It remembers the listings you have looked at, compares each new car with similar ones by age and mileage, and shows the expected price right next to the asking price. Everything stays in your browser.",
     "demoUrl": "https://github.com/wgnrd/DealGauge/releases",
@@ -10,7 +21,7 @@
     "text_de": "Eine Browser-Erweiterung für willhaben.at, die zeigt, ob ein Gebrauchtwagen ein guter Deal ist. Sie merkt sich die Anzeigen, die man schon angesehen hat, vergleicht jedes neue Auto mit ähnlichen nach Alter und Kilometerstand und zeigt den erwarteten Preis direkt neben dem Verkaufspreis. Alles bleibt im eigenen Browser.",
     "year": 2026
   },
-  "01bc": {
+  "02bc": {
     "title": "BiteCraft",
     "text": "Turn family recipes into beautiful recipe cards: edit on one side, see the finished card on the other. Everything saves automatically in the browser, can be shared as a link and exported as an image.",
     "demoUrl": "https://bitecraft.wagnerdominik.at/",
@@ -21,7 +32,7 @@
     "text_de": "Familienrezepte als schöne Rezeptkarten: links bearbeiten, rechts die fertige Karte sehen. Alles wird automatisch im Browser gespeichert, lässt sich als Link teilen und als Bild exportieren.",
     "year": 2026
   },
-  "01nc": {
+  "03nc": {
     "title": "Nocmar",
     "text": "A focus timer with a built-in to-do list: work in 25- or 50-minute blocks and keep track of what you are working on.",
     "demoUrl": "https://nocmar.wagnerdominik.at",
@@ -32,7 +43,7 @@
     "text_de": "Ein Fokus-Timer mit eingebauter To-do-Liste: in 25- oder 50-Minuten-Blöcken arbeiten und dabei im Blick behalten, woran man gerade sitzt.",
     "year": 2025
   },
-  "02mg": {
+  "04mg": {
     "title": "Maze generator",
     "text": "Generates solvable mazes in any size, even in 3D.",
     "demoUrl": "https://wagnerdominik.at/mazeGen/",
@@ -44,7 +55,7 @@
     "title_de": "Labyrinth-Generator",
     "year": 2018
   },
-  "03co": {
+  "05co": {
     "title": "Colorgame",
     "text": "A small weekend game: guess the right colour from its colour code.",
     "demoUrl": "https://wagnerdominik.at/colorgame/",
@@ -55,7 +66,7 @@
     "text_de": "Ein kleines Wochenend-Spiel: Errate anhand des Farbcodes die richtige Farbe.",
     "year": 2018
   },
-  "04ev": {
+  "06ev": {
     "title": "Evolution",
     "text": "An evolution simulator: triangles hunt for food, and the strongest pass slightly changed traits like speed and agility on to their offspring.",
     "demoUrl": "https://wagnerdominik.at/evolution/",
