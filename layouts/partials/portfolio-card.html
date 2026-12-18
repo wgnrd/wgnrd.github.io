@@ -15,7 +15,9 @@
     <p class="project_text">{{ $text }}</p>
     <div class="actions">
       {{ if $p.demoUrl }}<a href="{{ $p.demoUrl }}" target="_blank" rel="noopener" class="{{ if $lead }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}, {{ i18n "newTab" }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}{{ if $lead }} <span class="btn_mark" aria-hidden="true">{{ partial "icon-external.html" }}</span>{{ else }}{{ partial "icon-external.html" }}{{ end }}</a>{{ end }}
-      <a href="{{ $p.codeUrl }}" class="{{ if and $lead (not $p.demoUrl) }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
+      {{ $codeBtn := and $lead (not $p.demoUrl) }}
+      <a href="{{ $p.codeUrl }}" class="{{ if $codeBtn }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}{{ if $codeBtn }} <span class="btn_mark" aria-hidden="true">{{ partial "icon-arrow.html" }}</span>{{ end }}</a>
+      {{ with $p.releasesUrl }}<a href="{{ . }}" class="text_link" aria-label="{{ i18n "releasesOf" (dict "Title" $title) }}">{{ i18n "releases" }}</a>{{ end }}
     </div>
   </div>
 </article>
