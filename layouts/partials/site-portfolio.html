@@ -19,7 +19,7 @@
       <h4 class="register_title">{{ $title }}</h4>
       <p class="register_text">{{ $text }}</p>
       <div class="register_actions">
-        <a href="{{ .demoUrl }}" target="_blank" rel="noopener" class="text_link" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if .demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}, {{ i18n "newTab" }}">{{ i18n "demo" }}{{ partial "icon-external.html" }}</a>
+        {{ if .demoUrl }}<a href="{{ .demoUrl }}" target="_blank" rel="noopener" class="text_link" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if .demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}, {{ i18n "newTab" }}">{{ i18n "demo" }}{{ partial "icon-external.html" }}</a>{{ end }}
         <a href="{{ .codeUrl }}" class="text_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
       </div>
     </li>

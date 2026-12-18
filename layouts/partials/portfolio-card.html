@@ -3,8 +3,8 @@
 {{ $title := index $p (printf "title_%s" site.Language.Lang) | default $p.title }}
 {{ $text := index $p (printf "text_%s" site.Language.Lang) | default $p.text }}
 {{ $src := resources.Get (printf "images/%s.png" $p.imageName) }}
-{{/* the lead shows the whole screenshot; the others a 4:3 crop from the top */}}
-{{ $image := cond $lead ($src.Resize "1200x webp q82") ($src.Fill "800x600 Top webp q80") }}
+{{/* the lead shows the whole screenshot; the others a 4:3 crop from the top, or from imageAnchor */}}
+{{ $image := cond $lead ($src.Resize "1200x webp q82") ($src.Fill (printf "800x600 %s webp q80" ($p.imageAnchor | default "Top"))) }}
 <article class="project{{ if $lead }} project_lead{{ end }}">
   <figure class="project_figure">
     {{ partial "sketch-frame.html" }}
@@ -14,8 +14,8 @@
     <h3 class="project_title">{{ $title }} <span class="year">{{ $p.year }}</span></h3>
     <p class="project_text">{{ $text }}</p>
     <div class="actions">
-      <a href="{{ $p.demoUrl }}" target="_blank" rel="noopener" class="{{ if $lead }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}, {{ i18n "newTab" }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}{{ if $lead }} <span class="btn_mark" aria-hidden="true">{{ partial "icon-external.html" }}</span>{{ else }}{{ partial "icon-external.html" }}{{ end }}</a>
-      <a href="{{ $p.codeUrl }}" class="text_link" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
+      {{ if $p.demoUrl }}<a href="{{ $p.demoUrl }}" target="_blank" rel="noopener" class="{{ if $lead }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "demoOf" (dict "Title" $title) }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}, {{ i18n "newTab" }}">{{ i18n "demo" }}{{ if $p.demoChromeOnly }} ({{ i18n "chromeOnly" }}){{ end }}{{ if $lead }} <span class="btn_mark" aria-hidden="true">{{ partial "icon-external.html" }}</span>{{ else }}{{ partial "icon-external.html" }}{{ end }}</a>{{ end }}
+      <a href="{{ $p.codeUrl }}" class="{{ if and $lead (not $p.demoUrl) }}btn{{ else }}text_link{{ end }}" aria-label="{{ i18n "codeOf" (dict "Title" $title) }}">{{ i18n "code" }}</a>
     </div>
   </div>
 </article>
