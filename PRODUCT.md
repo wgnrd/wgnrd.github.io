@@ -45,7 +45,7 @@ He is a working developer who builds small, finished, useful web apps in his own
 
 ## Evidence on Hand
 
-- Projects: `data/portfolio.json` has 6 entries: DealGauge (2026), BiteCraft (2026), Nocmar (2025), Maze generator (2018), Colorgame (2018) and Evolution (2017). Each has a demo URL, a source URL, a screenshot in `assets/images/` and EN/DE text.
+- Projects: `data/portfolio.json` has 7 entries: lurk (2026), DealGauge (2026), BiteCraft (2026), Nocmar (2025), Maze generator (2018), Colorgame (2018) and Evolution (2017). Each has a source URL, a screenshot in `assets/images/` and EN/DE text; all but lurk and DealGauge also have a demo URL.
 - Photos: `data/photos.json` lists 19 photos (2023–2026), with titles and dates.
 - The hand-drawn "W" logo stroke (SVG path in `layouts/partials/site-hero.html`).
 - Absent and must not be invented: testimonials, client logos, years of experience, a skills or tech-stack list, a CV or timeline, and any portrait.
