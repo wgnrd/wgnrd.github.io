@@ -2,7 +2,6 @@
   "00lk": {
     "title": "lurk",
     "text": "A self-hosted frontend for watching Twitch streams without an account or tracking: video, chat and stream info, plus optional accounts for follows, labels and multiview. It runs on your own server with Docker, which is also why there is no public demo: a public instance would be an open stream relay.",
-    "demoUrl": "https://github.com/wgnrd/lurk#self-hosting",
     "codeUrl": "https://github.com/wgnrd/lurk",
     "imageName": "Lurk",
     "imageHeight": "900",
@@ -13,13 +12,13 @@
   "01dg": {
     "title": "DealGauge",
     "text": "A browser extension for willhaben.at that tells you whether a used car is a good deal. It remembers the listings you have looked at, compares each new car with similar ones by age and mileage, and shows the expected price right next to the asking price. Everything stays in your browser.",
-    "demoUrl": "https://github.com/wgnrd/DealGauge/releases",
     "codeUrl": "https://github.com/wgnrd/DealGauge",
     "imageName": "DealGauge",
     "imageHeight": "708",
     "imageWidth": "1062",
     "text_de": "Eine Browser-Erweiterung für willhaben.at, die zeigt, ob ein Gebrauchtwagen ein guter Deal ist. Sie merkt sich die Anzeigen, die man schon angesehen hat, vergleicht jedes neue Auto mit ähnlichen nach Alter und Kilometerstand und zeigt den erwarteten Preis direkt neben dem Verkaufspreis. Alles bleibt im eigenen Browser.",
-    "year": 2026
+    "year": 2026,
+    "imageAnchor": "TopRight"
   },
   "02bc": {
     "title": "BiteCraft",
