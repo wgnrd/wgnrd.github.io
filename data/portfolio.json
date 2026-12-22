@@ -24,13 +24,13 @@
   },
   "02bc": {
     "title": "BiteCraft",
-    "text": "Turn family recipes into beautiful recipe cards: edit on one side, see the finished card on the other. Everything saves automatically in the browser, can be shared as a link and exported as an image.",
-    "demoUrl": "https://bitecraft.wagnerdominik.at/",
+    "text": "Turns a recipe into a designed card: write on one side, see the finished card on the other. Paste a whole ingredient list, pick one of three card styles, and share the result as a link, an image, a post or story, or a printed page. No account needed, and your draft stays in your browser.",
+    "demoUrl": "https://wagnerdominik.at/bitecraft/",
     "codeUrl": "https://github.com/wgnrd/bitecraft",
     "imageName": "Bitecraft",
-    "imageHeight": "900",
-    "imageWidth": "1200",
-    "text_de": "Familienrezepte als schöne Rezeptkarten: links bearbeiten, rechts die fertige Karte sehen. Alles wird automatisch im Browser gespeichert, lässt sich als Link teilen und als Bild exportieren.",
+    "imageHeight": "1100",
+    "imageWidth": "1440",
+    "text_de": "Macht aus einem Rezept eine gestaltete Karte: auf der einen Seite schreiben, auf der anderen die fertige Karte sehen. Ganze Zutatenlisten einfügen, einen von drei Kartenstilen wählen und das Ergebnis als Link, Bild, Post oder Story teilen oder ausdrucken. Ganz ohne Konto, und der Entwurf bleibt im eigenen Browser.",
     "year": 2026
   },
   "03nc": {
