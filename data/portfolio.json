@@ -33,6 +33,17 @@
     "text_de": "Macht aus einem Rezept eine gestaltete Karte: auf der einen Seite schreiben, auf der anderen die fertige Karte sehen. Ganze Zutatenlisten einfügen, einen von drei Kartenstilen wählen und das Ergebnis als Link, Bild, Post oder Story teilen oder ausdrucken. Ganz ohne Konto, und der Entwurf bleibt im eigenen Browser.",
     "year": 2026
   },
+  "02bw": {
+    "title": "Betweiss",
+    "text": "A prediction market for the office, played with tokens instead of money. Anyone can open a bet, the odds move with every wager, and a monthly leaderboard keeps score.",
+    "codeUrl": "https://github.com/wgnrd/betweiss-app",
+    "imageName": "Betweiss",
+    "imageHeight": "900",
+    "imageWidth": "1440",
+    "text_de": "Ein Wettmarkt fürs Büro, gespielt mit Tokens statt Geld. Alle können eine Wette eröffnen, die Quoten bewegen sich mit jedem Einsatz, und eine monatliche Rangliste zählt mit.",
+    "year": 2026,
+    "imageAnchor": "TopLeft"
+  },
   "03nc": {
     "title": "Nocmar",
     "text": "A focus timer with a built-in to-do list: work in 25- or 50-minute blocks and keep track of what you are working on.",

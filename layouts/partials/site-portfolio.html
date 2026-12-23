@@ -1,14 +1,14 @@
 <section class="projects wrapper" id="projects" aria-labelledby="projects_head">
   <h2 class="section_head" id="projects_head">{{ i18n "portfolio" }}<span class="section_head_dot" aria-hidden="true">.</span></h2>
-  {{/* order comes from the data keys: the first three are shown with a screenshot, the rest are listed */}}
+  {{/* order comes from the data keys: the first four are shown with a screenshot, the rest are listed */}}
   {{ $projects := slice }}
   {{ range . }}{{ $projects = $projects | append . }}{{ end }}
 
   <div class="project_grid">
-    {{ range $i, $p := first 3 $projects }}{{ partial "portfolio-card.html" (dict "p" $p "lead" (eq $i 0)) }}{{ end }}
+    {{ range $i, $p := first 4 $projects }}{{ partial "portfolio-card.html" (dict "p" $p "lead" (eq $i 0)) }}{{ end }}
   </div>
 
-  {{ with after 3 $projects }}
+  {{ with after 4 $projects }}
   <h3 class="register_head">{{ i18n "earlier" }}</h3>
   <ul class="register">
     {{ range . }}

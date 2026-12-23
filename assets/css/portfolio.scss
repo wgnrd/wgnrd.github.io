@@ -8,12 +8,12 @@
 }
 
 .project {
-  grid-column: span 6;
+  grid-column: span 4;
   display: grid;
   align-content: start;
 }
 
-// the second piece sits a few units lower: a staggered pair, not a row of equal cards
+// the middle piece sits a few units lower: a staggered row, not a row of equal cards
 .project:nth-child(3) {
   margin-top: 4 * $u;
 }
