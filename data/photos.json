@@ -93,5 +93,10 @@
     "imageName": "photo19.jpg",
     "description": "Turteltasse",
     "date": "2026-03-29"
+  },
+  "20": {
+    "imageName": "photo20.jpg",
+    "description": "Betriebsblindheit",
+    "date": "2026-12-24"
   }
 }
