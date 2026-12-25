@@ -1,7 +1,12 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="{{ if .IsHome }}{{ i18n "metaDescription" }}{{ else if eq .Kind "404" }}{{ i18n "notFoundText" }}{{ else if eq .Layout "legal" }}{{ .Title }} – {{ site.Title }}, {{ i18n "region" }}{{ else }}{{ i18n "photosMeta" }}{{ end }}" />
+{{ $description := i18n "photosMeta" }}
+{{ if .IsHome }}{{ $description = i18n "metaDescription" }}
+{{ else if eq .Kind "404" }}{{ $description = i18n "notFoundText" }}
+{{ else if eq .Layout "legal" }}{{ $description = printf "%s – %s, %s" .Title site.Title (i18n "region") }}{{ end }}
+<meta name="description" content="{{ $description }}" />
+{{ partial "site-og.html" (dict "page" . "description" $description) }}
 <meta name="color-scheme" content="light" />
 {{ range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />

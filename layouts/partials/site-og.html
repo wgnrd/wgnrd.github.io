@@ -1,0 +1,29 @@
+{{/* link previews (Open Graph) for chats and social apps; the 404 page gets none */}}
+{{ $description := .description }}
+{{ with .page }}
+{{ if ne .Kind "404" }}
+{{ $title := cond .IsHome (printf "%s – %s" site.Title (i18n "homeTagline")) (printf "%s – %s" .Title site.Title) }}
+{{/* the greeting card, one per language; the photos page shows the latest photo instead */}}
+{{ $image := resources.Get (printf "images/og-%s.jpg" site.Language.Lang) }}
+{{ $alt := printf "%s %s" (i18n "heroGreeting") (i18n "heroLine") }}
+{{ if eq .Type "photos" }}
+{{ $photos := slice }}
+{{ range site.Data.photos }}{{ $photos = $photos | append . }}{{ end }}
+{{ $latest := index (sort $photos "date" "desc") 0 }}
+{{ $image = (resources.Get (printf "photos/%s" $latest.imageName)).Fill "1200x630 jpg q82 Center" }}
+{{ $alt = $latest.description }}
+{{ end }}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:locale" content="{{ cond (eq site.Language.Lang "de") "de_AT" "en_US" }}" />
+<meta property="og:image" content="{{ $image.Permalink }}" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="{{ $image.Width }}" />
+<meta property="og:image:height" content="{{ $image.Height }}" />
+<meta property="og:image:alt" content="{{ $alt }}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{ end }}
+{{ end }}
