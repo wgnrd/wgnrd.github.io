@@ -1,6 +1,8 @@
 baseURL = 'https://wagnerdominik.at/'
 title = 'Wagner Dominik'
 defaultContentLanguage = 'en'
+# no tags or categories in use, so don't publish empty /tags/ and /categories/ pages
+disableKinds = ['taxonomy', 'term']
 
 [languages.de]
 languageName = 'Deutsch'

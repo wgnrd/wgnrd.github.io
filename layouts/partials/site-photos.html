@@ -10,13 +10,17 @@
       {{ $photosSlice := slice }}
       {{ range $key, $value := . }}{{ $photosSlice = $photosSlice | append $value }}{{ end }}
       {{/* imageName includes the extension; static/images/ is mounted as assets/photos/ for resizing */}}
-      {{ range sort $photosSlice "date" "desc" }}
+      {{/* column widths from .photos_cards: three up from 912px, two up from 584px, else one */}}
+      {{ $sizes := "(min-width: 1344px) 400px, (min-width: 912px) calc(33.4vw - 48px), (min-width: 584px) calc(50vw - 36px), calc(100vw - 48px)" }}
+      {{ range $i, $photo := sort $photosSlice "date" "desc" }}
       {{ $img := resources.Get (printf "photos/%s" .imageName) }}
-      {{ $thumb := $img.Resize "800x webp q78" }}
+      {{ $small := $img.Resize "400x webp q72" }}
+      {{ $medium := $img.Resize "600x webp q72" }}
+      {{ $thumb := $img.Resize "800x webp q72" }}
       {{ $full := $img.Resize "2000x webp q82" }}
       <div class="card" id="{{ .imageName | urlize }}">
         <button type="button" class="card_open" aria-haspopup="dialog" aria-label="{{ i18n "openPhoto" (dict "Title" .description) }}">
-          <img src="{{ $thumb.RelPermalink }}" data-full="{{ $full.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .description }}" class="card_image" loading="lazy" decoding="async" />
+          <img src="{{ $thumb.RelPermalink }}" srcset="{{ $small.RelPermalink }} 400w, {{ $medium.RelPermalink }} 600w, {{ $thumb.RelPermalink }} 800w" sizes="{{ $sizes }}" data-full="{{ $full.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .description }}" class="card_image"{{ if eq $i 0 }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async" />
         </button>
         <div class="card_body">
           <div class="card_date">{{ time.Format ":date_long" .date }}</div>
